@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Slipbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#documents" aria-label="Slipbox documents">Slipbox</a>
+    <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span>Offline</span></div>
+    <button class="icon-button" id="settings-button" type="button" aria-label="Open settings">⚙</button>
+  </header>
+
+  <main>
+    <section class="view active" id="documents-view" aria-labelledby="documents-heading">
+      <div class="view-heading">
+        <div><p class="eyebrow">Your local library</p><h1 id="documents-heading">Documents</h1></div>
+        <button class="primary" id="new-document" type="button">+ New</button>
+      </div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search documents" autocomplete="off"><kbd>/</kbd></label>
+      <div id="document-list" class="document-list" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state"><span class="empty-mark">✦</span><h2>A quiet place to think</h2><p>Create a document to begin. Your notes stay in this browser until you connect a GitHub repository.</p><button class="secondary" id="empty-new" type="button">Write your first note</button></div>
+    </section>
+
+    <section class="view editor-view" id="editor-view" aria-labelledby="editor-heading">
+      <div class="editor-toolbar"><button class="back-button" id="back-button" type="button">← Documents</button><div class="buffers" id="buffers" role="tablist" aria-label="Open documents"></div><button class="primary small" id="editor-new" type="button">+ New</button></div>
+      <div class="editor-heading"><p class="eyebrow" id="editor-meta">New document</p><h1 id="editor-heading">Untitled</h1></div>
+      <div class="conflict hidden" id="conflict-box" role="alert"><strong>Remote changes detected.</strong><span>This note changed on GitHub while you were editing.</span><div><button class="secondary" id="keep-local" type="button">Keep my version</button><button class="secondary" id="use-remote" type="button">Use GitHub version</button></div></div>
+      <textarea id="editor" spellcheck="true" aria-label="Markdown document" placeholder="# Start writing\n\nYour thoughts are safe here."></textarea>
+      <div class="editor-footer"><span id="save-note">Saved locally</span><button class="danger-button hidden" id="delete-document" type="button">Delete document</button></div>
+    </section>
+
+    <section class="view settings-view" id="settings-view" aria-labelledby="settings-heading">
+      <div class="view-heading"><div><p class="eyebrow">Connection</p><h1 id="settings-heading">Settings</h1></div><button class="back-button" id="settings-back" type="button">Done</button></div>
+      <p class="intro">Slipbox talks directly to GitHub from this browser. Nothing is sent to a Slipbox server.</p>
+      <form id="settings-form" class="settings-form">
+        <label>Owner<input name="owner" autocomplete="username" placeholder="your-github-name"></label>
+        <label>Repository<input name="repo" placeholder="my-notes"></label>
+        <label>Branch<input name="branch" value="main"></label>
+        <label>Personal access token <span class="label-note">(classic repo scope or fine-grained contents access)</span><input name="token" type="password" autocomplete="current-password" placeholder="ghp_…"></label>
+        <p class="warning">The token is stored in this browser's local storage. Anyone with access to this browser profile may be able to read it.</p>
+        <div class="settings-actions"><button class="primary" type="submit">Test connection &amp; sync</button><button class="secondary" id="clear-settings" type="button">Clear connection</button></div>
+      </form>
+      <div class="help"><h2>How sync works</h2><p>Markdown files are named from their first <code># heading</code>. Edits queue locally and retry when you return online. If GitHub changes a file behind you, Slipbox keeps both versions for an explicit choice.</p></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation"><a class="nav-link active" href="#documents">☷<span>Documents</span></a><a class="nav-link" href="#settings">⚙<span>Settings</span></a></nav>
+  <script src="app.js"></script>
+</body>
+</html>
