@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="DARE HOROLOGE — one-of-a-kind digital timepieces. Original artware. One of one.">
+  <title>DARE HOROLOGE — Original Artware</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #050505;
+      --white: #f2f2ee;
+      --grey: #777773;
+      --dim: #343432;
+      --line: rgba(242, 242, 238, .22);
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: "Courier New", Courier, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: .08em;
+    }
+
+    .gallery {
+      min-height: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(24px, 5vw, 60px) clamp(22px, 6vw, 92px) clamp(20px, 4vw, 48px);
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .wordmark {
+      font-size: clamp(19px, 2.2vw, 27px);
+      letter-spacing: .18em;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .wordmark span { color: var(--grey); }
+
+    .collection-mark {
+      color: var(--grey);
+      font-size: 11px;
+      text-align: right;
+      line-height: 1.55;
+      letter-spacing: .16em;
+    }
+
+    .stage {
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px 0;
+    }
+
+    .piece {
+      display: grid;
+      grid-template-columns: minmax(250px, 390px) auto;
+      align-items: center;
+      gap: clamp(30px, 7vw, 110px);
+      max-width: 850px;
+      width: 100%;
+      transition: opacity 900ms ease, transform 900ms ease;
+    }
+
+    .piece.is-changing { opacity: 0; transform: translateY(8px); }
+
+    .watch-wrap { position: relative; width: min(66vh, 390px); max-width: 100%; margin: auto; }
+    .watch-wrap::after {
+      content: "";
+      position: absolute;
+      width: 68%;
+      height: 10%;
+      left: 16%;
+      bottom: -3%;
+      background: rgba(0, 0, 0, .8);
+      filter: blur(14px);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .watch { display: block; width: 100%; height: auto; overflow: visible; }
+
+    .watch .hand { stroke: var(--white); stroke-linecap: square; }
+    .watch .second { stroke: #aaa9a2; stroke-width: 1.5; }
+
+    .piece-meta { text-transform: uppercase; min-width: 205px; }
+
+    .eyebrow { color: var(--grey); font-size: 11px; margin: 0 0 18px; letter-spacing: .2em; }
+
+    .piece-name {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: .95;
+      letter-spacing: -.04em;
+      margin: 0 0 18px;
+    }
+
+    .edition { color: var(--grey); font-size: 11px; line-height: 1.6; margin: 0; letter-spacing: .16em; }
+
+    .rule { height: 1px; width: 100%; background: var(--line); margin: 22px 0; }
+
+    .time { font-size: 16px; letter-spacing: .13em; margin: 0; }
+    .time-label { display: block; color: var(--grey); font-size: 10px; margin-bottom: 6px; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      color: var(--grey);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .footer p { margin: 0; }
+    .footer .right { text-align: right; }
+
+    @media (max-width: 620px) {
+      .gallery { padding: 25px 20px 20px; }
+      .piece { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+      .watch-wrap { width: min(45vh, 230px); }
+      .piece-meta { min-width: 0; }
+      .eyebrow { margin-bottom: 10px; }
+      .piece-name { font-size: 29px; margin-bottom: 8px; }
+      .rule { width: 150px; margin: 12px auto; }
+      .footer { font-size: 9px; }
+      .footer .right { display: none; }
+    }
+
+    @media (max-width: 620px) and (orientation: landscape) {
+      .gallery { padding: 18px 20px 16px; }
+      .piece { grid-template-columns: minmax(175px, 42vw) 1fr; gap: 28px; text-align: left; }
+      .watch-wrap { width: min(62vh, 230px); }
+      .piece-name { font-size: 26px; }
+      .rule { margin: 12px 0; }
+      .footer { font-size: 8px; }
+      .footer .right { display: block; }
+    }
+
+    @media (max-height: 650px) and (min-width: 621px) {
+      .gallery { padding-top: 24px; padding-bottom: 20px; }
+      .watch-wrap { width: min(55vh, 300px); }
+      .piece { gap: 45px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .piece { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="gallery" aria-label="DARE HOROLOGE collection">
+    <header class="masthead">
+      <h1 class="wordmark">DARE <span>HOROLOGE</span></h1>
+      <div class="collection-mark">Original Artware<br>Collection 01</div>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <article class="piece" id="piece">
+        <div class="watch-wrap" aria-label="A digital watch face showing the current time">
+          <svg class="watch" viewBox="0 0 400 400" role="img" aria-labelledby="watch-title watch-desc">
+            <title id="watch-title">The Meridian watch</title>
+            <desc id="watch-desc">A monochrome analog watch with the current time.</desc>
+            <circle cx="200" cy="200" r="188" fill="#090909" stroke="#777773" stroke-width="1"/>
+            <circle cx="200" cy="200" r="176" fill="none" stroke="#343432" stroke-width="1"/>
+            <circle cx="200" cy="200" r="158" fill="none" stroke="#1e1e1c" stroke-width="1"/>
+            <g id="markers" fill="#f2f2ee">
+              <rect x="198.5" y="28" width="3" height="19"/>
+              <rect x="198.5" y="353" width="3" height="19"/>
+              <rect x="28" y="198.5" width="19" height="3"/>
+              <rect x="353" y="198.5" width="19" height="3"/>
+            </g>
+            <g fill="#777773" font-family="Courier New, monospace" font-size="10" text-anchor="middle">
+              <text x="200" y="67">12</text><text x="333" y="205">3</text>
+              <text x="200" y="345">6</text><text x="67" y="205">9</text>
+            </g>
+            <text x="200" y="144" fill="#777773" font-family="Courier New, monospace" font-size="9" text-anchor="middle" letter-spacing="3">DARE</text>
+            <text x="200" y="265" fill="#777773" font-family="Georgia, serif" font-size="10" text-anchor="middle" letter-spacing="2">HOROLOGE</text>
+            <g id="hands">
+              <line class="hand" id="hour-hand" x1="200" y1="200" x2="200" y2="126" stroke-width="4"/>
+              <line class="hand" id="minute-hand" x1="200" y1="200" x2="200" y2="88" stroke-width="2"/>
+              <line class="second" id="second-hand" x1="200" y1="215" x2="200" y2="75"/>
+              <circle cx="200" cy="200" r="5" fill="#f2f2ee"/><circle cx="200" cy="200" r="2" fill="#050505"/>
+            </g>
+          </svg>
+        </div>
+        <div class="piece-meta">
+          <p class="eyebrow" id="piece-number">No. 01 / 03</p>
+          <h2 class="piece-name" id="piece-name">The<br>Meridian</h2>
+          <p class="edition" id="piece-edition">One of one<br>Original artware</p>
+          <div class="rule"></div>
+          <p class="time"><span class="time-label">Local time</span><span id="clock">00:00:00</span></p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Quiet instruments<br>for keeping time</p>
+      <p class="right">One watch at a time<br>© 2026 DARE HOROLOGE</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const pieces = [
+        { name: 'The<br>Meridian', number: 'No. 01 / 03', edition: 'One of one<br>Original artware' },
+        { name: 'The<br>Oblique', number: 'No. 02 / 03', edition: 'One of one<br>Original artware' },
+        { name: 'The<br>Afterimage', number: 'No. 03 / 03', edition: 'One of one<br>Original artware' }
+      ];
+      const piece = document.querySelector('#piece');
+      const name = document.querySelector('#piece-name');
+      const number = document.querySelector('#piece-number');
+      const edition = document.querySelector('#piece-edition');
+      const clock = document.querySelector('#clock');
+      const hourHand = document.querySelector('#hour-hand');
+      const minuteHand = document.querySelector('#minute-hand');
+      const secondHand = document.querySelector('#second-hand');
+      let current = 0;
+
+      function updateClock() {
+        const now = new Date();
+        const hours = now.getHours() % 12;
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        const pad = value => String(value).padStart(2, '0');
+        clock.textContent = `${pad(now.getHours())}:${pad(minutes)}:${pad(seconds)}`;
+        hourHand.setAttribute('transform', `rotate(${hours * 30 + minutes / 2} 200 200)`);
+        minuteHand.setAttribute('transform', `rotate(${minutes * 6 + seconds / 10} 200 200)`);
+        secondHand.setAttribute('transform', `rotate(${seconds * 6} 200 200)`);
+      }
+
+      function nextPiece() {
+        current = (current + 1) % pieces.length;
+        piece.classList.add('is-changing');
+        window.setTimeout(() => {
+          name.innerHTML = pieces[current].name;
+          number.textContent = pieces[current].number;
+          edition.innerHTML = pieces[current].edition;
+          piece.classList.remove('is-changing');
+        }, 900);
+      }
+
+      updateClock();
+      window.setInterval(updateClock, 1000);
+      window.setInterval(nextPiece, 9000);
+    })();
+  </script>
+</body>
+</html>
