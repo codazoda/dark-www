@@ -3,269 +3,253 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="DARE HOROLOGE — one-of-a-kind digital timepieces. Original artware. One of one.">
-  <title>DARE HOROLOGE — Original Artware</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="DARE HOROLOGE. Original artware. One of one.">
+  <title>DARE HOROLOGE</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --black: #050505;
-      --white: #f2f2ee;
-      --grey: #777773;
-      --dim: #343432;
-      --line: rgba(242, 242, 238, .22);
-      --serif: Georgia, "Times New Roman", serif;
-      --mono: "Courier New", Courier, monospace;
-    }
-
+    :root { color-scheme: dark; --white: #ffffff; --gray: #808080; --dim: #404040; }
     * { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
+    html, body { height: 100%; margin: 0; }
     body {
-      margin: 0;
-      overflow: hidden;
-      background: var(--black);
+      background: #000;
       color: var(--white);
-      font-family: var(--mono);
-      font-size: 14px;
-      letter-spacing: .08em;
+      font: 16px/1 ui-monospace, "Courier New", monospace;
+      overflow: hidden;
     }
-
-    .gallery {
-      min-height: 100%;
+    main {
       height: 100%;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: clamp(24px, 5vw, 60px) clamp(22px, 6vw, 92px) clamp(20px, 4vw, 48px);
-    }
-
-    .masthead {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      text-transform: uppercase;
-      line-height: 1.2;
-    }
-
-    .wordmark {
-      font-size: clamp(19px, 2.2vw, 27px);
-      letter-spacing: .18em;
-      font-weight: 400;
-      margin: 0;
-    }
-
-    .wordmark span { color: var(--grey); }
-
-    .collection-mark {
-      color: var(--grey);
-      font-size: 11px;
-      text-align: right;
-      line-height: 1.55;
-      letter-spacing: .16em;
-    }
-
-    .stage {
-      min-height: 0;
-      display: grid;
-      place-items: center;
-      padding: 12px 0;
-    }
-
-    .piece {
-      display: grid;
-      grid-template-columns: minmax(250px, 390px) auto;
+      flex-direction: column;
       align-items: center;
-      gap: clamp(30px, 7vw, 110px);
-      max-width: 850px;
-      width: 100%;
-      transition: opacity 900ms ease, transform 900ms ease;
-    }
-
-    .piece.is-changing { opacity: 0; transform: translateY(8px); }
-
-    .watch-wrap { position: relative; width: min(66vh, 390px); max-width: 100%; margin: auto; }
-    .watch-wrap::after {
-      content: "";
-      position: absolute;
-      width: 68%;
-      height: 10%;
-      left: 16%;
-      bottom: -3%;
-      background: rgba(0, 0, 0, .8);
-      filter: blur(14px);
-      border-radius: 50%;
-      z-index: -1;
-    }
-
-    .watch { display: block; width: 100%; height: auto; overflow: visible; }
-
-    .watch .hand { stroke: var(--white); stroke-linecap: square; }
-    .watch .second { stroke: #aaa9a2; stroke-width: 1.5; }
-
-    .piece-meta { text-transform: uppercase; min-width: 205px; }
-
-    .eyebrow { color: var(--grey); font-size: 11px; margin: 0 0 18px; letter-spacing: .2em; }
-
-    .piece-name {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(28px, 4vw, 52px);
-      line-height: .95;
-      letter-spacing: -.04em;
-      margin: 0 0 18px;
-    }
-
-    .edition { color: var(--grey); font-size: 11px; line-height: 1.6; margin: 0; letter-spacing: .16em; }
-
-    .rule { height: 1px; width: 100%; background: var(--line); margin: 22px 0; }
-
-    .time { font-size: 16px; letter-spacing: .13em; margin: 0; }
-    .time-label { display: block; color: var(--grey); font-size: 10px; margin-bottom: 6px; }
-
-    .footer {
-      display: flex;
       justify-content: space-between;
-      align-items: end;
-      color: var(--grey);
-      font-size: 10px;
-      line-height: 1.5;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      padding: 6vh 24px 5vh;
+      text-align: center;
     }
+    h1, p { margin: 0; font-weight: normal; }
+    .gray { color: var(--gray); }
+    .dim { color: var(--dim); }
 
-    .footer p { margin: 0; }
-    .footer .right { text-align: right; }
+    /* Text set in UNSCII-16: each line is drawn from the font's own 8x16
+       bitmaps at a whole-number scale, so the pixels stay square. */
+    .u { display: block; letter-spacing: .1em; }
+    .u svg { display: block; margin: 0 auto; height: 16px; shape-rendering: crispEdges; }
+    .u2 svg { height: 32px; }
+    .js .u > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-    @media (max-width: 620px) {
-      .gallery { padding: 25px 20px 20px; }
-      .piece { grid-template-columns: 1fr; gap: 10px; text-align: center; }
-      .watch-wrap { width: min(45vh, 230px); }
-      .piece-meta { min-width: 0; }
-      .eyebrow { margin-bottom: 10px; }
-      .piece-name { font-size: 29px; margin-bottom: 8px; }
-      .rule { width: 150px; margin: 12px auto; }
-      .footer { font-size: 9px; }
-      .footer .right { display: none; }
+    .mark .u + .u { margin-top: 4px; }
+    .stage { position: relative; flex: 1; width: 100%; min-height: 0; margin: 4vh 0; }
+    .piece {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4vh;
+      opacity: 0;
+      transition: opacity 2.4s ease;
     }
+    .piece.on { opacity: 1; }
+    .watch { flex: 1; min-height: 0; width: 100%; }
+    .watch svg { display: block; width: 100%; height: 100%; }
+    .label .u + .u { margin-top: 10px; }
 
-    @media (max-width: 620px) and (orientation: landscape) {
-      .gallery { padding: 18px 20px 16px; }
-      .piece { grid-template-columns: minmax(175px, 42vw) 1fr; gap: 28px; text-align: left; }
-      .watch-wrap { width: min(62vh, 230px); }
-      .piece-name { font-size: 26px; }
-      .rule { margin: 12px 0; }
-      .footer { font-size: 8px; }
-      .footer .right { display: block; }
+    @media (max-height: 520px) {
+      main { padding: 3vh 16px; }
+      .u2 svg { height: 16px; }
+      .piece { gap: 2vh; }
     }
-
-    @media (max-height: 650px) and (min-width: 621px) {
-      .gallery { padding-top: 24px; padding-bottom: 20px; }
-      .watch-wrap { width: min(55vh, 300px); }
-      .piece { gap: 45px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .piece { transition: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .piece { transition: none; } }
   </style>
 </head>
 <body>
-  <main class="gallery" aria-label="DARE HOROLOGE collection">
-    <header class="masthead">
-      <h1 class="wordmark">DARE <span>HOROLOGE</span></h1>
-      <div class="collection-mark">Original Artware<br>Collection 01</div>
+  <main>
+    <header class="mark">
+      <h1><span class="u u2">DARE</span><span class="u u2 gray">HOROLOGE</span></h1>
     </header>
 
     <section class="stage" aria-live="polite">
-      <article class="piece" id="piece">
-        <div class="watch-wrap" aria-label="A digital watch face showing the current time">
-          <svg class="watch" viewBox="0 0 400 400" role="img" aria-labelledby="watch-title watch-desc">
-            <title id="watch-title">The Meridian watch</title>
-            <desc id="watch-desc">A monochrome analog watch with the current time.</desc>
-            <circle cx="200" cy="200" r="188" fill="#090909" stroke="#777773" stroke-width="1"/>
-            <circle cx="200" cy="200" r="176" fill="none" stroke="#343432" stroke-width="1"/>
-            <circle cx="200" cy="200" r="158" fill="none" stroke="#1e1e1c" stroke-width="1"/>
-            <g id="markers" fill="#f2f2ee">
-              <rect x="198.5" y="28" width="3" height="19"/>
-              <rect x="198.5" y="353" width="3" height="19"/>
-              <rect x="28" y="198.5" width="19" height="3"/>
-              <rect x="353" y="198.5" width="19" height="3"/>
-            </g>
-            <g fill="#777773" font-family="Courier New, monospace" font-size="10" text-anchor="middle">
-              <text x="200" y="67">12</text><text x="333" y="205">3</text>
-              <text x="200" y="345">6</text><text x="67" y="205">9</text>
-            </g>
-            <text x="200" y="144" fill="#777773" font-family="Courier New, monospace" font-size="9" text-anchor="middle" letter-spacing="3">DARE</text>
-            <text x="200" y="265" fill="#777773" font-family="Georgia, serif" font-size="10" text-anchor="middle" letter-spacing="2">HOROLOGE</text>
-            <g id="hands">
-              <line class="hand" id="hour-hand" x1="200" y1="200" x2="200" y2="126" stroke-width="4"/>
-              <line class="hand" id="minute-hand" x1="200" y1="200" x2="200" y2="88" stroke-width="2"/>
-              <line class="second" id="second-hand" x1="200" y1="215" x2="200" y2="75"/>
-              <circle cx="200" cy="200" r="5" fill="#f2f2ee"/><circle cx="200" cy="200" r="2" fill="#050505"/>
-            </g>
-          </svg>
+      <article class="piece on" data-face="round">
+        <div class="watch"></div>
+        <div class="label">
+          <p class="u">ROUND</p>
+          <p class="u gray">No. 01 / ONE OF ONE</p>
         </div>
-        <div class="piece-meta">
-          <p class="eyebrow" id="piece-number">No. 01 / 03</p>
-          <h2 class="piece-name" id="piece-name">The<br>Meridian</h2>
-          <p class="edition" id="piece-edition">One of one<br>Original artware</p>
-          <div class="rule"></div>
-          <p class="time"><span class="time-label">Local time</span><span id="clock">00:00:00</span></p>
+      </article>
+      <article class="piece" data-face="tall">
+        <div class="watch"></div>
+        <div class="label">
+          <p class="u">TALL</p>
+          <p class="u gray">No. 02 / ONE OF ONE</p>
         </div>
       </article>
     </section>
 
-    <footer class="footer">
-      <p>Quiet instruments<br>for keeping time</p>
-      <p class="right">One watch at a time<br>© 2026 DARE HOROLOGE</p>
+    <footer>
+      <p class="u dim">ORIGINAL ARTWARE</p>
     </footer>
   </main>
 
   <script>
-    (() => {
-      const pieces = [
-        { name: 'The<br>Meridian', number: 'No. 01 / 03', edition: 'One of one<br>Original artware' },
-        { name: 'The<br>Oblique', number: 'No. 02 / 03', edition: 'One of one<br>Original artware' },
-        { name: 'The<br>Afterimage', number: 'No. 03 / 03', edition: 'One of one<br>Original artware' }
-      ];
-      const piece = document.querySelector('#piece');
-      const name = document.querySelector('#piece-name');
-      const number = document.querySelector('#piece-number');
-      const edition = document.querySelector('#piece-edition');
-      const clock = document.querySelector('#clock');
-      const hourHand = document.querySelector('#hour-hand');
-      const minuteHand = document.querySelector('#minute-hand');
-      const secondHand = document.querySelector('#second-hand');
-      let current = 0;
+  (() => {
+    // UNSCII-16 by viznut (public domain), printable ASCII 0x20-0x7e:
+    // 16 row bytes per glyph, bit 7 the leftmost pixel. The same bitmaps the
+    // watches draw with (projects/basic32/fonts/unscii/generated/unscii_8x16.h).
+    const FONT = '00000000000000000000000000000000001818181818181818000018180000000066666600000000000000000000000000006c6c6cfe6c6c6cfe6c6c6c0000000018183c666030180c06663c18180000000006c6cccc181830306666c6c000000000386c6c38307adecccccc7600000000181818300000000000000000000000000c18183030303030303018180c0000003018180c0c0c0c0c0c0c18183000000000000066663cff3c66660000000000000000001818187e181818000000000000000000000000000000381818306000000000000000007e000000000000000000000000000000000000181818000000030306060c0c181830306060c0c000000000386cc6c6ced6e6c6c66c380000000000183878181818181818187e00000000003c666606060c183060607e00000000003c666606061c060666663c00000000000c1c3c6cccccfe0c0c0c0c00000000007e6060607c06060666663c00000000001c3060607c66666666663c00000000007e0606060c0c181818181800000000003c666666763c6e6666663c00000000003c666666663e0606060c380000000000001818180000000018181800000000000018181800000000381818306000000000060c18306030180c060000000000000000007e0000007e0000000000000000006030180c060c18306000000000003c6666060c1818180000181800000000007cc6c6c6dedededcc0c07c0000000000183c6666667e666666666600000000007c6666666c786c6666667c00000000003c6666606060606066663c0000000000786c666666666666666c7800000000007e606060607c606060607e00000000007e6060607c60606060606000000000003c666660606e666666663e000000000066666666667e666666666600000000007e1818181818181818187e0000000000060606060606060666663c0000000000c6c6ccccd8f0d8ccccc6c60000000000606060606060606060607e0000000000c6eeeefed6d6c6c6c6c6c60000000000c6c6e6e6f6fedececec6c600000000003c6666666666666666663c00000000007c666666667c606060606000000000003c6666666666666666663c0c060000007c666666667c6c6666666600000000003c66666030180c0666663c00000000007e181818181818181818180000000000666666666666666666663c0000000000666666666666663c3c18180000000000c6c6c6c6c6d6d6feeeeec60000000000c3c3663c1818183c66c3c30000000000c3c366663c18181818181800000000007e06060c0c18303060607e000000003c30303030303030303030303c0000c0c06060303018180c0c060603030000003c0c0c0c0c0c0c0c0c0c0c0c3c00000010386c6cc6c6000000000000000000000000000000000000000000000000ff0018180c0600000000000000000000000000000000003c063e6666663e0000000000606060607c66666666667c0000000000000000003c66606060663c0000000000060606063e66666666663e0000000000000000003c66667e60603c00000000001e3030307e3030303030300000000000000000003e66666666663e06067c0000606060607c6666666666660000000000181800007818181818181e00000000000c0c00000c0c0c0c0c0c0c0c0c7800006060606066666c786c66660000000000781818181818181818181e000000000000000000ccfed6d6d6d6c60000000000000000007c6666666666660000000000000000003c66666666663c0000000000000000007c66666666667c6060600000000000003e66666666663e0606060000000000007c6666606060600000000000000000003e60603c06067c0000000000003030307e30303030301e0000000000000000006666666666663e00000000000000000066666666663c18000000000000000000c6c6d6d6d67c6c000000000000000000c6c66c386cc6c60000000000000000006666666666663e06063c0000000000007e060c1830607e000000000e1818181818f018181818180e00001818181818181818181818181818000000e030303030301e3030303030e000000072d69c000000000000000000000000';
+    const NS = 'http://www.w3.org/2000/svg';
 
-      function updateClock() {
-        const now = new Date();
-        const hours = now.getHours() % 12;
-        const minutes = now.getMinutes();
-        const seconds = now.getSeconds();
-        const pad = value => String(value).padStart(2, '0');
-        clock.textContent = `${pad(now.getHours())}:${pad(minutes)}:${pad(seconds)}`;
-        hourHand.setAttribute('transform', `rotate(${hours * 30 + minutes / 2} 200 200)`);
-        minuteHand.setAttribute('transform', `rotate(${minutes * 6 + seconds / 10} 200 200)`);
-        secondHand.setAttribute('transform', `rotate(${seconds * 6} 200 200)`);
+    // One path for a whole string, a rectangle per run of lit pixels in a row.
+    function textPath(str, x0 = 0, y0 = 0, k = 1) {
+      let d = '';
+      [...str].forEach((ch, i) => {
+        let c = ch.charCodeAt(0) - 32;
+        if (c < 0 || c > 94) c = 31; // '?'
+        for (let row = 0; row < 16; row++) {
+          const bits = parseInt(FONT.substr((c * 16 + row) * 2, 2), 16);
+          for (let col = 0; col < 8; col++) {
+            if (!(bits & (0x80 >> col))) continue;
+            let run = 1;
+            while (col + run < 8 && bits & (0x80 >> (col + run))) run++;
+            d += 'M' + (x0 + (i * 8 + col) * k) + ' ' + (y0 + row * k) + 'h' + run * k + 'v' + k + 'h-' + run * k + 'z';
+            col += run - 1;
+          }
+        }
+      });
+      return d;
+    }
+
+    // Page text: keep the words for screen readers, draw them in UNSCII.
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.u').forEach(el => {
+      const str = el.textContent.trim();
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + str.length * 8 + ' 16');
+      svg.setAttribute('aria-hidden', 'true');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', textPath(str));
+      p.setAttribute('fill', 'currentColor');
+      svg.appendChild(p);
+      el.innerHTML = '<span>' + str + '</span>';
+      el.appendChild(svg);
+    });
+    // width follows the rendered height so the glyphs keep their 1:2 cells
+    function sizeText() {
+      document.querySelectorAll('.u svg').forEach(svg => {
+        const h = parseFloat(getComputedStyle(svg).height);
+        const n = svg.viewBox.baseVal.width / 8;
+        svg.style.width = n * h / 2 + 'px';
+      });
+    }
+
+    const pad = n => String(n).padStart(2, '0');
+    const el = (tag, attrs) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    };
+    // GPRINT at the watches' 2x UNSCII-16 (16x32 cells)
+    const gprint = (g, x, y, str, fill) => g.appendChild(el('path', { d: textPath(str, x, y, 2), fill }));
+
+    // Each face is redrawn from the program its watch runs, in that
+    // screen's own pixels. The battery shows a fixed 80%.
+    const FACES = {
+      // No. 01: Waveshare ESP32-S3-Touch-AMOLED-1.75-B, 466x466 round
+      // AMOLED, running projects/basic32/examples/gfxclock.bas.
+      round: {
+        view: '-26 -26 518 518',
+        title: 'Watch No. 01, a round watch showing the time',
+        body: g => {
+          g.appendChild(el('circle', { cx: 233, cy: 233, r: 256, fill: '#0b0b0b', stroke: '#262626', 'stroke-width': 2 }));
+          g.appendChild(el('circle', { cx: 233, cy: 233, r: 236, fill: '#000' }));
+        },
+        draw: (g, t) => {
+          const CX = 233, CY = 233, D = 466, PI = Math.PI;
+          const R1 = 229, R2 = 219, DIM = '#404040';
+          for (let i = 0; i < 12; i++) {
+            const a = i * PI / 6;
+            g.appendChild(el('line', { x1: CX + Math.sin(a) * R1, y1: CY - Math.cos(a) * R1,
+              x2: CX + Math.sin(a) * R2, y2: CY - Math.cos(a) * R2, stroke: DIM, 'stroke-width': 2 }));
+          }
+          g.appendChild(el('rect', { x: 218.5, y: 41.5, width: 30, height: 9, fill: 'none', stroke: DIM }));
+          g.appendChild(el('rect', { x: 218, y: 41, width: 24, height: 10, fill: DIM }));
+          gprint(g, 177, 85, 'BASIC32', DIM);
+          const h = t.getHours(), m = t.getMinutes(), s = t.getSeconds();
+          const TX = 286, DX = 101, TY = 288;
+          gprint(g, DX, TY, pad(t.getMonth() + 1) + '-' + pad(t.getDate()), '#fff');
+          gprint(g, TX, TY, pad(h % 12 || 12) + ':' + pad(m), '#fff');
+          const hand = (a, len, stroke) => g.appendChild(el('line', { x1: CX, y1: CY,
+            x2: CX + Math.sin(a) * len, y2: CY - Math.cos(a) * len, stroke, 'stroke-width': 3 }));
+          hand(((h % 12) + m / 60 + s / 3600) / 12 * 2 * PI, D * 0.22, '#fff');
+          hand((m + s / 60) / 60 * 2 * PI, D * 0.34, '#fff');
+          hand(s / 60 * 2 * PI, D * 0.44, '#ff5555');
+        }
+      },
+      // No. 02: Waveshare ESP32-S3-Touch-AMOLED-2.06, 410x502 AMOLED,
+      // running projects/basic32/examples/horologe2.bas.
+      tall: {
+        view: '-30 -30 470 562',
+        title: 'Watch No. 02, a tall rectangular watch showing the time',
+        body: g => {
+          g.appendChild(el('rect', { x: -26, y: -26, width: 462, height: 554, rx: 92, fill: '#0b0b0b', stroke: '#262626', 'stroke-width': 2 }));
+          g.appendChild(el('rect', { x: 0, y: 0, width: 410, height: 502, rx: 70, fill: '#000' }));
+        },
+        draw: (g, t) => {
+          const CX = 205, CY = 251, GRAY = '#808080';
+          g.appendChild(el('rect', { x: 185.5, y: 20.5, width: 40, height: 14, fill: 'none', stroke: GRAY }));
+          g.appendChild(el('rect', { x: 226, y: 23, width: 2, height: 9, fill: GRAY }));
+          g.appendChild(el('rect', { x: 187, y: 22, width: 29, height: 11, fill: GRAY }));
+          gprint(g, 173, 76, 'DARE', '#fff');
+          gprint(g, 141, 114, 'HOROLOGE', GRAY);
+          const h = t.getHours(), m = t.getMinutes();
+          const DX = 63, TX = 267, YT = 361;
+          gprint(g, DX, YT, pad(t.getMonth() + 1), '#fff');
+          gprint(g, DX + 32, YT, '-', GRAY);
+          gprint(g, DX + 48, YT, pad(t.getDate()), '#fff');
+          gprint(g, TX, YT, pad(h % 12 || 12), '#fff');
+          gprint(g, TX + 32, YT, ':', GRAY);
+          gprint(g, TX + 48, YT, pad(m), '#fff');
+          // a blade: pivot, shoulders L1 out and 3 either side, tip at L2
+          const blade = (a, l1, l2) => {
+            const sa = Math.sin(a), ca = Math.cos(a);
+            const q = v => (CX + l1 * sa + v * ca) + ',' + (CY - l1 * ca + v * sa);
+            g.appendChild(el('polygon', { points: CX + ',' + CY + ' ' + q(-3) + ' ' + (CX + l2 * sa) + ',' + (CY - l2 * ca) + ' ' + q(3), fill: '#fff' }));
+          };
+          blade(((h % 12) + m / 60) / 12 * 2 * Math.PI, 70, 100);
+          blade(m / 60 * 2 * Math.PI, 120, 165);
+          g.appendChild(el('circle', { cx: CX, cy: CY, r: 3, fill: '#000' }));
+        }
       }
+    };
 
-      function nextPiece() {
-        current = (current + 1) % pieces.length;
-        piece.classList.add('is-changing');
-        window.setTimeout(() => {
-          name.innerHTML = pieces[current].name;
-          number.textContent = pieces[current].number;
-          edition.innerHTML = pieces[current].edition;
-          piece.classList.remove('is-changing');
-        }, 900);
-      }
+    const pieces = [...document.querySelectorAll('.piece')];
+    const live = pieces.map(piece => {
+      const face = FACES[piece.dataset.face];
+      const svg = el('svg', { viewBox: face.view, role: 'img', 'aria-label': face.title });
+      const body = el('g', {}), screen = el('g', {});
+      face.body(body);
+      svg.append(body, screen);
+      piece.querySelector('.watch').appendChild(svg);
+      return { face, screen };
+    });
 
-      updateClock();
-      window.setInterval(updateClock, 1000);
-      window.setInterval(nextPiece, 9000);
-    })();
+    function tick() {
+      const now = new Date();
+      live.forEach(({ face, screen }) => { screen.replaceChildren(); face.draw(screen, now); });
+    }
+
+    // One watch at a time, crossfading slowly.
+    let current = 0;
+    setInterval(() => {
+      pieces[current].classList.remove('on');
+      current = (current + 1) % pieces.length;
+      pieces[current].classList.add('on');
+    }, 14000);
+
+    sizeText();
+    addEventListener('resize', sizeText);
+    tick();
+    setInterval(tick, 1000);
+  })();
   </script>
 </body>
 </html>
