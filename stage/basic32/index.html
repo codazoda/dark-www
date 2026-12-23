@@ -1261,9 +1261,12 @@ last wins. <code>LED</code> leaves the pin set up as an output, so
 <code>PIN 15, LOW</code> works straight after it. That LED is
 active-low: LOW turns it on.</p>
 <p><strong>How long it lasts.</strong> The LED stays as set when a
-program ends and through the next <a href="#run">RUN</a>. <a
-href="#new">NEW</a> and <a href="#load">LOAD</a> turn it off if
-<code>LED</code> had set it.</p>
+program ends and through the next <a href="#run">RUN</a>. BREAK
+(<code>Ctrl-C</code>), <a href="#new">NEW</a> and <a
+href="#load">LOAD</a> turn it off if <code>LED</code> had set it. <a
+href="#cont">CONT</a> after a BREAK doesn't turn it back on; the
+program's next <code>LED</code> statement does. <a href="#stop">STOP</a>
+leaves it as set.</p>
 <p><strong>At startup</strong> the LED flashes for a tenth of a second
 before the boot program runs. In safe mode it blinks until you use
 <code>LED</code>.</p>
