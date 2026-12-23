@@ -122,22 +122,22 @@ href="#load">LOAD</a> · <a href="#loc">LOC</a> · <a
 href="#locate">LOCATE</a> · <a href="#lof">LOF</a> · <a
 href="#log">LOG</a> · <a href="#logical-operators">Logical Operators</a>
 · <a href="#merge">MERGE</a> · <a href="#mid">MID$</a> · <a
-href="#name">NAME</a> · <a href="#new">NEW</a> · <a href="#oct">OCT$</a>
-· <a href="#on">ON</a> · <a href="#on-error-goto">ON ERROR GOTO</a> · <a
-href="#open">OPEN</a> · <a href="#paint">PAINT</a> · <a
-href="#palette">PALETTE</a> · <a href="#pause">PAUSE</a> · <a
-href="#play">PLAY</a> · <a href="#pmap">PMAP</a> · <a
-href="#point">POINT</a> · <a href="#pos">POS</a> · <a
-href="#power-off">POWER OFF</a> · <a href="#preset">PRESET</a> · <a
-href="#print">PRINT</a> · <a href="#pset">PSET</a> · <a
-href="#put">PUT</a> · <a href="#randomize">RANDOMIZE</a> · <a
-href="#read">READ</a> · <a href="#rem">REM</a> · <a
-href="#renum">RENUM</a> · <a href="#reset">RESET</a> · <a
-href="#restore">RESTORE</a> · <a href="#resume">RESUME</a> · <a
-href="#return">RETURN</a> · <a href="#rgb">RGB</a> · <a
-href="#right">RIGHT$</a> · <a href="#rnd">RND</a> · <a
-href="#run">RUN</a> · <a href="#save">SAVE</a> · <a
-href="#screen">SCREEN</a> · <a href="#sgn">SGN</a> · <a
+href="#motion">MOTION</a> · <a href="#name">NAME</a> · <a
+href="#new">NEW</a> · <a href="#oct">OCT$</a> · <a href="#on">ON</a> ·
+<a href="#on-error-goto">ON ERROR GOTO</a> · <a href="#open">OPEN</a> ·
+<a href="#paint">PAINT</a> · <a href="#palette">PALETTE</a> · <a
+href="#pause">PAUSE</a> · <a href="#play">PLAY</a> · <a
+href="#pmap">PMAP</a> · <a href="#point">POINT</a> · <a
+href="#pos">POS</a> · <a href="#power-off">POWER OFF</a> · <a
+href="#preset">PRESET</a> · <a href="#print">PRINT</a> · <a
+href="#pset">PSET</a> · <a href="#put">PUT</a> · <a
+href="#randomize">RANDOMIZE</a> · <a href="#read">READ</a> · <a
+href="#rem">REM</a> · <a href="#renum">RENUM</a> · <a
+href="#reset">RESET</a> · <a href="#restore">RESTORE</a> · <a
+href="#resume">RESUME</a> · <a href="#return">RETURN</a> · <a
+href="#rgb">RGB</a> · <a href="#right">RIGHT$</a> · <a
+href="#rnd">RND</a> · <a href="#run">RUN</a> · <a href="#save">SAVE</a>
+· <a href="#screen">SCREEN</a> · <a href="#sgn">SGN</a> · <a
 href="#sin">SIN</a> · <a href="#sleep">SLEEP</a> · <a
 href="#sound">SOUND</a> · <a href="#space">SPACE$</a> · <a
 href="#spc">SPC</a> · <a href="#sqr">SQR</a> · <a href="#stop">STOP</a>
@@ -593,9 +593,12 @@ it comes back on. Keys and buttons keep arriving for <a
 href="#inkey">INKEY</a> and <a href="#input">INPUT</a>, but they never
 turn the display on by themselves; that is up to the program. On the
 Hosyond ESP32-S3 it puts the LCD panel to sleep and switches its
-backlight off. The desktop build blanks its window. On the other boards
-it does nothing yet, and on a board with no display it is a harmless
-no-op. For a full power-down, use <a href="#power-off">POWER
+backlight off. On the ESP32-S3-Touch-AMOLED-2.06 it puts the AMOLED
+panel to sleep (Sleep In), which saves about 2 mA. The desktop build
+blanks its window. On the other boards it does nothing yet, and on a
+board with no display it is a harmless no-op. With <a
+href="#motion">MOTION</a>, a program can switch the screen off while the
+board is still. For a full power-down, use <a href="#power-off">POWER
 OFF</a>.</p>
 <h2 id="edit">EDIT</h2>
 <p><strong>Command</strong> — <code>EDIT line</code></p>
@@ -1238,12 +1241,14 @@ rules and the string expression grammar.</p>
 <p><strong>Statement</strong> —
 <code>LINE (x1,y1)-(x2,y2)[,color][,B|BF]</code> or
 <code>LINE -(x2,y2)[,color]</code></p>
-<p>Draws a one-pixel-wide line between two integer pixel coordinates on
-the graphics surface, in the given <code>color</code> (default: the
-current <a href="#color">COLOR</a> foreground; write <code>,B</code> or
+<p>Draws a one-pixel-wide line between two pixel coordinates on the
+graphics surface, in the given <code>color</code> (default: the current
+<a href="#color">COLOR</a> foreground; write <code>,B</code> or
 <code>,BF</code> alone for a default-color rectangle). Coordinates start
-at <code>(0,0)</code> in the top-left. With <code>,B</code>, draws the
-rectangle having <code>(x1,y1)</code> and <code>(x2,y2)</code> as
+at <code>(0,0)</code> in the top-left. A fractional coordinate is
+rounded to the nearest pixel (.5 rounds up), here and in every other
+graphics statement and <code>POINT</code>. With <code>,B</code>, draws
+the rectangle having <code>(x1,y1)</code> and <code>(x2,y2)</code> as
 opposite corners as a one-pixel border instead. With <code>,BF</code>,
 draws that same rectangle filled solid. The continuation form, a leading
 <code>-</code> with no first point, draws from the previous successful
@@ -1856,11 +1861,17 @@ running its startup program again. <a href="#wake">WAKE</a> tells that
 program why it woke. Save anything you need to a file first.
 <code>seconds</code> runs from 1 to 31536000 (a year).</p>
 <p>On the Hosyond ESP32-S3 the wake button is <code>BOOT</code>;
-<code>RESET</code> also starts the board, as a normal boot. A USB
-keyboard, the serial terminal and Wi-Fi can't wake an ESP32 from deep
-sleep, so a keypress does nothing until the button is pressed. The
-desktop build sleeps no hardware: it blanks its window, wakes on any key
-(or the timer), and starts over; Ctrl-C there stops the program instead
+<code>RESET</code> also starts the board, as a normal boot. On the
+ESP32-S3-Touch-AMOLED-2.06 (DARE HOROLOGE #2), <code>POWER OFF</code>
+with no <code>seconds</code> switches the whole board off through its
+power chip: hold <code>PWR</code> for about a second to turn it back on,
+which is a cold start, so <code>WAKE</code> reads 0. With
+<code>seconds</code> it deep-sleeps instead, and the timer or
+<code>BOOT</code> wakes it (<code>WAKE</code> 1 or 2). A USB keyboard,
+the serial terminal and Wi-Fi can't wake an ESP32 from deep sleep, so a
+keypress does nothing until the button is pressed. The desktop build
+sleeps no hardware: it blanks its window, wakes on any key (or the
+timer), and starts over; Ctrl-C there stops the program instead
 (<code>BREAK IN n</code>). Boards that can't sleep yet report
 <code>?UNSUPPORTED ERROR</code> (error 109).</p>
 <p>For saving power without restarting, use <a href="#display">DISPLAY
@@ -2318,13 +2329,17 @@ is zero, <code>1</code> if it is positive.</p>
 <p>Radians, not degrees. See <a href="#cos">COS</a>.</p>
 <h2 id="sleep">SLEEP</h2>
 <p><strong>Statement</strong> — <code>SLEEP n</code></p>
-<p>Blocks for <code>n</code> whole seconds.</p>
+<p>Blocks for <code>n</code> seconds, or until a key is pressed,
+whichever comes first.</p>
 <h3 id="examples-79">Examples</h3>
 <pre class="basic"><code>SLEEP 1</code></pre>
 <h3 id="comments-76">Comments</h3>
 <p>Reads more directly than <a href="#pause">PAUSE</a> for whole-second
-delays; both share the same underlying delay, and <code>n</code> is a
-full expression so fractional seconds also work. In a running program,
+delays; in a running program a key press ends <code>SLEEP</code> early
+(the key stays waiting for <a href="#inkey-1">INKEY$</a>), so a program
+can sleep for a long stretch and still react to a button at once.
+<code>PAUSE</code> always waits out its time. <code>n</code> is a full
+expression so fractional seconds also work. In a running program,
 <code>Ctrl-C</code> (or <code>POST /api/stop</code> from the <a
 href="API.md">HTTP API</a>) ends either wait at once with
 <code>BREAK IN n</code>; <a href="#cont">CONT</a> carries on after
@@ -2506,15 +2521,18 @@ its hostname, such as <code>basic32-a1b2.local</code>, and its access
 point, such as <code>BASIC32-A1B2</code>. It never prints the
 password.</li>
 <li><code>WIFI OFF</code> turns the radio off, not just disconnects, and
-stops the HTTP API and mDNS, which saves battery. It lasts only until
-the next boot: every boot, normal or safe mode, starts Wi-Fi again, so a
-program can't leave a board unreachable for good.</li>
+stops the HTTP API and mDNS, which saves battery. Wi-Fi is also off at
+every normal boot, so a board never sits on the network unless asked:
+<code>WIFI ON</code> or a safe-mode boot (three quick resets) starts it.
+Off lasts only until the next boot, so a program can't leave a board
+unreachable for good.</li>
 <li><code>WIFI ON</code> starts Wi-Fi in the background with the saved
 network, falling back to the access point, and returns at once.
 <code>WIFI</code> shows <code>CONNECTING</code> until it is up.</li>
 <li><code>WIFI "ssid","password"</code> saves a network to join,
 replacing any saved before, prints <code>WI-FI SAVED, RESTARTING</code>,
-and restarts the board about a second later to join it. Use
+and restarts the board about a second later. Wi-Fi stays off after the
+restart; the next <code>WIFI ON</code> joins the saved network. Use
 <code>""</code> as the password for an open network. A running program
 ends there.</li>
 </ul>
@@ -2546,9 +2564,9 @@ On the desktop the operating system owns the network: <code>WIFI</code>
 shows the computer's local IP address, <code>WIFI ON</code> and
 <code>WIFI OFF</code> succeed without changing anything, and saving a
 network is <code>?UNSUPPORTED ERROR</code>.</p>
-<p>On the XIAO ESP32-C6 the browser is the board's screen, so
-<code>WIFI OFF</code> there leaves it with no display until it is
-reset.</p>
+<p>On the XIAO ESP32-C6 and the ESP32-WROOM-32 board the browser is the
+board's screen, so <code>WIFI OFF</code> there leaves it with no display
+until <code>WIFI ON</code> runs or a safe-mode boot.</p>
 <h2 id="write">WRITE</h2>
 <p><strong>Statement</strong> —
 <code>WRITE [#n,] item[, item...]</code></p>
@@ -2652,11 +2670,39 @@ IF BATTERY &gt;= 0 THEN PRINT BATTERY;&quot;%&quot;</code></pre>
 <p>Not a function call — like <a href="#tick">TICK</a>, it takes no
 <code>()</code>, so <code>BATTERY()</code> is a syntax error. Always
 test for <code>-1</code> before showing a percentage; <code>0</code> is
-a valid, fully depleted reading. Only the ESP32-S3 (Waveshare
-ESP32-S3-Touch-AMOLED-1.75-B) measures its battery, using the AXP2101
-fuel gauge. It returns <code>-1</code> if no battery is attached or the
-PMIC can't be read. The stock RP2350-PiZero and XIAO ESP32-C6 have no
-battery sense wired to the MCU and always return <code>-1</code>.</p>
+a valid, fully depleted reading. Only the two Waveshare ESP32-S3 watches
+(ESP32-S3-Touch-AMOLED-1.75-B and -2.06) measure their battery, using
+the AXP2101 fuel gauge. It returns <code>-1</code> if no battery is
+attached or the PMIC can't be read. The stock RP2350-PiZero, XIAO
+ESP32-C6 and ESP32-WROOM-32 board have no battery sense wired to the MCU
+and always return <code>-1</code>.</p>
+<h2 id="motion">MOTION</h2>
+<p><strong>Special variable (read-only)</strong> —
+<code>MOTION</code></p>
+<p>Whether the board has moved since the last time <code>MOTION</code>
+was read: <code>1</code> moved, <code>0</code> still, or <code>-1</code>
+when the board has no motion sensor.</p>
+<h3 id="examples-93">Examples</h3>
+<pre class="basic"><code>PRINT MOTION</code></pre>
+<p>Screen off after 10 seconds still, back on when it moves:</p>
+<pre class="basic"><code>10 LM = TICK : SF = 0
+20 SLEEP 0.5
+30 IF MOTION &lt;&gt; 0 THEN LM = TICK : IF SF THEN DISPLAY ON : SF = 0
+40 IF SF = 0 AND TICK - LM &gt;= 10000 THEN DISPLAY OFF : SF = 1
+50 GOTO 20</code></pre>
+<h3 id="comments-86">Comments</h3>
+<p>Not a function call — like <a href="#tick">TICK</a>, it takes no
+<code>()</code>. Each read clears the "moved" flag, so poll it from one
+place in a program. Treat <code>-1</code> as moving, as the example
+does, so a board without a sensor never switches its screen off. Only
+the two Waveshare ESP32-S3 watches have a sensor (the QMI8658
+accelerometer). They sample it twice a second, five times a second while
+the screen is dark, and count motion when the acceleration differs by
+more than 50 mg from the reading at the last motion. That is about a 3
+degree tilt, so a slight roll of the wrist counts, and so does a slow
+turn spread over several readings. A sharp knock on the desk can count
+too. The other boards and the desktop build always return
+<code>-1</code>.</p>
 <h2 id="wake">WAKE</h2>
 <p><strong>Special variable (read-only)</strong> — <code>WAKE</code></p>
 <p>Why the board last started:</p>
@@ -2686,19 +2732,19 @@ battery sense wired to the MCU and always return <code>-1</code>.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="examples-93">Examples</h3>
+<h3 id="examples-94">Examples</h3>
 <pre class="basic"><code>10 IF WAKE = 1 THEN PRINT &quot;TIMER WAKE&quot;
 20 POWER OFF 60</code></pre>
-<h3 id="comments-86">Comments</h3>
+<h3 id="comments-87">Comments</h3>
 <p>Not a function call — like <a href="#tick">TICK</a>, it takes no
 <code>()</code>. Boards that can't sleep always report
 <code>0</code>.</p>
 <h2 id="tick">TICK</h2>
 <p><strong>Special variable (read-only)</strong> — <code>TICK</code></p>
 <p>Milliseconds elapsed since the board booted.</p>
-<h3 id="examples-94">Examples</h3>
+<h3 id="examples-95">Examples</h3>
 <pre class="basic"><code>PRINT TICK</code></pre>
-<h3 id="comments-87">Comments</h3>
+<h3 id="comments-88">Comments</h3>
 <p>Not a function call — every function requires exactly one
 parenthesized argument, and <code>TICK</code> needs none, so it's read
 like a variable with no <code>()</code>. <code>TICK</code> is monotonic
@@ -2713,7 +2759,7 @@ boot.</p>
 <code>TIME$</code></p>
 <p>The current local time of day as an 8-character string,
 <code>HH:MM:SS</code>, in 24-hour form with leading zeroes.</p>
-<h3 id="examples-95">Examples</h3>
+<h3 id="examples-96">Examples</h3>
 <pre class="basic"><code>10 PRINT TIME$
 20 PAUSE 20
 30 PRINT TIME$</code></pre>
@@ -2724,7 +2770,7 @@ boot.</p>
 LET TIME$ = &quot;14:30:00&quot;
 PRINT TIME$</code></pre>
 <p>Output: <code>14:30:00</code></p>
-<h3 id="comments-88">Comments</h3>
+<h3 id="comments-89">Comments</h3>
 <p>Not a function call — like <a href="#tick">TICK</a>, it's read with
 no <code>()</code>, and each evaluation re-reads the clock, so two reads
 a moment apart differ. Successive reads advance in step with the system
@@ -2764,10 +2810,10 @@ behaves. See <a href="#date">DATE$</a>.</p>
 <p>Returns a new string in which every ASCII lowercase letter
 <code>a</code>–<code>z</code> in string expression <code>s$</code> is
 converted to uppercase.</p>
-<h3 id="examples-96">Examples</h3>
+<h3 id="examples-97">Examples</h3>
 <pre class="basic"><code>PRINT UCASE$(&quot;Hello, World 42!&quot;)</code></pre>
 <p>Output: <code>HELLO, WORLD 42!</code></p>
-<h3 id="comments-89">Comments</h3>
+<h3 id="comments-90">Comments</h3>
 <p>Only the ASCII letters <code>a</code>–<code>z</code> change. Digits,
 punctuation, spaces, and every byte outside the ASCII letter ranges pass
 through unchanged, and the result has the same length as <code>s$</code>
@@ -2784,14 +2830,14 @@ href="#lcase">LCASE$</a>.</p>
 and returns it as a number. Leading whitespace is skipped. When
 <code>s$</code> has no numeric prefix, <code>VAL</code> returns
 <code>0</code>.</p>
-<h3 id="examples-97">Examples</h3>
+<h3 id="examples-98">Examples</h3>
 <pre class="basic"><code>PRINT VAL(&quot;42&quot;)
 PRINT VAL(&quot;  3.5 kg&quot;)
 PRINT VAL(&quot;kg&quot;)
 PRINT VAL(&quot;-7e2&quot;)</code></pre>
 <p>Output: <code>42</code>, <code>3.5</code>, <code>0</code>,
 <code>-700</code></p>
-<h3 id="comments-90">Comments</h3>
+<h3 id="comments-91">Comments</h3>
 <p>Accepts the same numeric forms the interpreter itself parses,
 including a leading sign and exponent. Parsing stops at the first
 character that can't extend the number, so trailing text is ignored
@@ -2814,14 +2860,14 @@ precedence. All values are C <code>double</code>s.</p>
 of <code>a</code> (<code>-17 MOD 5</code> is <code>-2</code>).</p>
 <p>Number constants can also be written in hexadecimal or octal:
 <code>&amp;HFF</code> is 255 and <code>&amp;O17</code> is 15.</p>
-<h4 id="examples-98">Examples</h4>
+<h4 id="examples-99">Examples</h4>
 <pre class="basic"><code>PRINT 2+3*4
 PRINT (2+3)*4
 PRINT -5+2
 PRINT 17 MOD 5</code></pre>
 <p>Output: <code>14</code>, <code>20</code>, <code>-3</code>,
 <code>2</code></p>
-<h4 id="comments-91">Comments</h4>
+<h4 id="comments-92">Comments</h4>
 <p>Dividing by zero is a runtime error
 (<code>?DIVISION BY ZERO ERROR</code>), not infinity or NaN, and so is
 <code>MOD</code> by zero. There is no integer-division operator or
@@ -3343,12 +3389,12 @@ href="#ifthen">IF</a>'s condition. True is <code>-1</code> (every bit
 set), as in classic BASIC, so the results combine correctly with the
 bitwise <a href="#logical-operators">logical operators</a>:
 <code>NOT</code> of a true comparison is false.</p>
-<h4 id="examples-99">Examples</h4>
+<h4 id="examples-100">Examples</h4>
 <pre class="basic"><code>PRINT 3&gt;2
 PRINT 1=2
 PRINT 2&lt;=2</code></pre>
 <p>Output: <code>-1</code>, <code>0</code>, <code>-1</code></p>
-<h4 id="comments-92">Comments</h4>
+<h4 id="comments-93">Comments</h4>
 <p>Below arithmetic and above the <a href="#logical-operators">logical
 operators</a> in precedence. Comparisons group left to right
 (<code>1&lt;2&lt;3</code> is <code>(1&lt;2)&lt;3</code>, not a range
