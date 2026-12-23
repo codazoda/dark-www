@@ -1244,6 +1244,10 @@ it is wired.</p>
 <td>single color, on GPIO 15</td>
 </tr>
 <tr>
+<td>ESP32-WROOM-32</td>
+<td>single color, on GPIO 2</td>
+</tr>
+<tr>
 <td>Hosyond ESP32-S3</td>
 <td>RGB</td>
 </tr>
@@ -1259,7 +1263,8 @@ it is wired.</p>
 <code>PIN 15</code> controls the same LED, and whichever statement ran
 last wins. <code>LED</code> leaves the pin set up as an output, so
 <code>PIN 15, LOW</code> works straight after it. That LED is
-active-low: LOW turns it on.</p>
+active-low: LOW turns it on. On the ESP32-WROOM-32 it is
+<code>PIN 2</code>, and HIGH turns it on.</p>
 <p><strong>How long it lasts.</strong> The LED stays as set when a
 program ends and through the next <a href="#run">RUN</a>. BREAK
 (<code>Ctrl-C</code>), <a href="#new">NEW</a> and <a
@@ -1956,6 +1961,16 @@ lists them all.</p>
 <td>up, down</td>
 </tr>
 <tr>
+<td>ESP32-WROOM-32</td>
+<td>4, 5, 12–19, 21–23, 25–27, 32, 33, and 2 (the user LED)</td>
+<td>up, down</td>
+</tr>
+<tr>
+<td>ESP32-WROOM-32, input only</td>
+<td>34, 35, 36, 39</td>
+<td>none</td>
+</tr>
+<tr>
 <td>RP2350-PiZero</td>
 <td>0–27</td>
 <td>up only</td>
@@ -2029,8 +2044,8 @@ ERROR GOTO</a> can catch:</p>
 <tr>
 <td><code>?UNSUPPORTED ERROR</code></td>
 <td style="text-align: right;">109</td>
-<td>the board has no such pin, uses it itself, has no such pull, or has
-no GPIO</td>
+<td>the board has no such pin, uses it itself, has no such pull, can't
+use it as an output, or has no GPIO</td>
 </tr>
 <tr>
 <td><code>?ILLEGAL QUANTITY ERROR</code></td>
@@ -2820,9 +2835,9 @@ On the desktop the operating system owns the network: <code>WIFI</code>
 shows the computer's local IP address, <code>WIFI ON</code> and
 <code>WIFI OFF</code> succeed without changing anything, and saving a
 network is <code>?UNSUPPORTED ERROR</code>.</p>
-<p>On the XIAO ESP32-C6 the browser is the board's screen, so
-<code>WIFI OFF</code> there leaves it with no display until it is
-reset.</p>
+<p>On the XIAO ESP32-C6 and the ESP32-WROOM-32 board the browser is the
+board's screen, so <code>WIFI OFF</code> there leaves it with no display
+until <code>WIFI ON</code> runs or a safe-mode boot.</p>
 <h2 id="write">WRITE</h2>
 <p><strong>Statement</strong> —
 <code>WRITE [#n,] item[, item...]</code></p>
@@ -2929,9 +2944,9 @@ test for <code>-1</code> before showing a percentage; <code>0</code> is
 a valid, fully depleted reading. Only the two Waveshare ESP32-S3 watches
 (ESP32-S3-Touch-AMOLED-1.75-B and -2.06) measure their battery, using
 the AXP2101 fuel gauge. It returns <code>-1</code> if no battery is
-attached or the PMIC can't be read. The stock RP2350-PiZero and XIAO
-ESP32-C6 have no battery sense wired to the MCU and always return
-<code>-1</code>.</p>
+attached or the PMIC can't be read. The stock RP2350-PiZero, XIAO
+ESP32-C6 and ESP32-WROOM-32 board have no battery sense wired to the MCU
+and always return <code>-1</code>.</p>
 <h2 id="motion">MOTION</h2>
 <p><strong>Special variable (read-only)</strong> —
 <code>MOTION</code></p>
