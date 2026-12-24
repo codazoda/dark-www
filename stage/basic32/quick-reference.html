@@ -130,7 +130,7 @@
 <li><a href="index.html#pause">PAUSE</a><code>PAUSE n</code></li>
 <li><a href="index.html#play">PLAY</a><code>PLAY string-expression</code></li>
 <li><a href="index.html#sleep">SLEEP</a><code>SLEEP n</code></li>
-<li><a href="index.html#sound">SOUND</a><code>SOUND frequency,duration</code></li>
+<li><a href="index.html#sound">SOUND</a><code>SOUND frequency,duration</code> · <code>SOUND PIN pin</code> · <code>SOUND PIN DEFAULT</code></li>
 <li><a href="index.html#timer">TIMER</a><code>TIMER</code> <span class="note">seconds</span></li>
 </ul></section>
 
@@ -158,7 +158,11 @@
 <li><a href="index.html#gfontw">GFONTW</a><code>GFONTW</code></li>
 <li><a href="index.html#gheight">GHEIGHT</a><code>GHEIGHT</code></li>
 <li><a href="index.html#gwidth">GWIDTH</a><code>GWIDTH</code></li>
+<li><a href="index.html#led">LED</a><code>LED ON|OFF|RGB(r,g,b)</code></li>
+<li><a href="index.html#motion">MOTION</a><code>MOTION</code> <span class="note">1 moved, 0 still</span></li>
+<li><a href="index.html#pin">PIN</a><code>PIN pin,OUTPUT[,level]</code> · <code>PIN pin,INPUT [PULLUP|PULLDOWN]</code> · <code>PIN pin,level</code> · <code>PIN(pin)</code> <span class="note">level HIGH or LOW</span></li>
 <li><a href="index.html#power-off">POWER OFF</a><code>POWER OFF [seconds]</code> <span class="note">deep sleep</span></li>
+<li><a href="index.html#reboot">REBOOT</a><code>REBOOT</code> <span class="note">resets the board</span></li>
 <li><a href="index.html#tick">TICK</a><code>TICK</code> <span class="note">milliseconds</span></li>
 <li><a href="index.html#time">TIME$</a><code>TIME$</code> <span class="note">read/write</span></li>
 <li><a href="index.html#wake">WAKE</a><code>WAKE</code> <span class="note">0 boot, 1 timer, 2 button</span></li>
