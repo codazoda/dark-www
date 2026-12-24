@@ -215,7 +215,8 @@ same path as <a href="#sound">SOUND</a>.</p>
 <pre class="basic"><code>10 PRINT &quot;DONE&quot;: BEEP</code></pre>
 <h3 id="comments-4">Comments</h3>
 <p>Blocks for the beep's length like <code>SOUND</code>. On a target
-with no speaker the program still waits that long.</p>
+with no speaker the program still waits that long. <a
+href="#sound"><code>SOUND PIN</code></a> plays it on a GPIO pin.</p>
 <h2 id="bload">BLOAD</h2>
 <p><strong>Statement</strong> — <code>BLOAD "FILE"[, x, y]</code></p>
 <p>Draws a BMP image file onto the graphics screen with its top-left
@@ -2079,8 +2080,9 @@ token (a sharp/flat, an octave number, a rest, anything but a bare
 no partial melody, not an error partway through playback. Sharps/flats,
 octaves, tempo, rests, note lengths, and a fuller music-macro grammar
 are out of scope for this version. On a target with no speaker each note
-waits its length silently, the same way <a href="#sound">SOUND</a>
-does.</p>
+waits its length silently, the same way <a href="#sound">SOUND</a> does.
+<a href="#sound"><code>SOUND PIN</code></a> plays the notes on a GPIO
+pin.</p>
 <h2 id="pmap">PMAP</h2>
 <p><strong>Function</strong> — <code>PMAP(value, mode)</code></p>
 <p>Converts a coordinate between world and screen coordinates: mode 0 is
@@ -2639,13 +2641,35 @@ href="API.md">HTTP API</a>) ends either wait at once with
 <code>BREAK IN n</code>; <a href="#cont">CONT</a> carries on after
 it.</p>
 <h2 id="sound">SOUND</h2>
-<p><strong>Statement</strong> —
-<code>SOUND frequency,duration</code></p>
-<p>Plays an exact tone at <code>frequency</code> Hz for
-<code>duration</code> milliseconds, blocking until it finishes —
-sequential <code>SOUND</code> statements form predictable timing.
-<code>frequency</code> must be 20-20000 and <code>duration</code>
-0-60000; a value outside that range is
+<p><strong>Statement</strong></p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOUND frequency,duration</code></td>
+<td>Plays a tone.</td>
+</tr>
+<tr>
+<td><code>SOUND PIN pin</code></td>
+<td>Sends <code>SOUND</code>, <a href="#play">PLAY</a> and <a
+href="#beep">BEEP</a> to a GPIO pin.</td>
+</tr>
+<tr>
+<td><code>SOUND PIN DEFAULT</code></td>
+<td>Sends them back to the board's default audio route.</td>
+</tr>
+</tbody>
+</table>
+<p><code>SOUND frequency,duration</code> plays an exact tone at
+<code>frequency</code> Hz for <code>duration</code> milliseconds,
+blocking until it finishes — sequential <code>SOUND</code> statements
+form predictable timing. <code>frequency</code> must be 20-20000 and
+<code>duration</code> 0-60000; a value outside that range is
 <code>?ILLEGAL QUANTITY ERROR</code>, and a missing argument or trailing
 input is <code>?SYNTAX ERROR</code>.</p>
 <h3 id="examples-83">Examples</h3>
@@ -2653,15 +2677,84 @@ input is <code>?SYNTAX ERROR</code>.</p>
 SOUND 660,100
 SOUND 880,100</code></pre>
 <p>(three ascending 100ms tones, one after another)</p>
+<p>Play through a passive piezo. Wire one leg to GPIO 18 through a
+resistor of about 220 ohms and the other to GND:</p>
+<pre class="basic"><code>10 SOUND PIN 18
+20 BEEP
+30 PLAY &quot;C D E&quot;
+40 SOUND 880,100
+50 SOUND PIN DEFAULT</code></pre>
 <h3 id="comments-80">Comments</h3>
 <p>A duration of 0 is valid and produces no audible output — useful for
 muting a <code>SOUND</code> call without removing it. Both arguments are
-full numeric expressions, truncated to whole Hz/ms. On targets with no
-sound hardware (ESP32-S3, ESP32-C6, RP2350), <code>SOUND</code> is
-silent but still blocks for the full duration, so program timing is the
-same on every target. The browser page plays no sound. See <a
-href="#play">PLAY</a> for short melodies built from natural note
-names.</p>
+full numeric expressions, truncated to whole Hz/ms. No board has a
+speaker BASIC32 can use yet, so on the default route <code>SOUND</code>
+is silent but still blocks for the full duration, and program timing is
+the same on every target. The browser page plays no sound.</p>
+<p><strong>Choosing a pin.</strong> <code>pin</code> is a GPIO number
+and a full numeric expression, worked out once, when
+<code>SOUND PIN</code> runs. The pin becomes an output at LOW straight
+away. <code>SOUND PIN</code> accepts every pin that <a
+href="#pin">PIN</a> can use as an output:</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Pins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XIAO ESP32-C6</td>
+<td>0, 1, 2, 16–23, and 15 (the user LED)</td>
+</tr>
+<tr>
+<td>ESP32-WROOM-32</td>
+<td>4, 5, 12–19, 21–23, 25–27, 32, 33, and 2 (the user LED)</td>
+</tr>
+<tr>
+<td>RP2350-PiZero</td>
+<td>0–27</td>
+</tr>
+<tr>
+<td>ESP32-S3-Touch-AMOLED-1.75-B</td>
+<td>16, 17, 18, 43, 44</td>
+</tr>
+<tr>
+<td>ESP32-S3-Touch-AMOLED-2.06</td>
+<td>43, 44</td>
+</tr>
+<tr>
+<td>Hosyond ESP32-S3</td>
+<td>45, 46</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Any other pin is <code>?UNSUPPORTED ERROR</code>, and the other <a
+href="#pin">PIN</a> errors apply too. After an error the route stays as
+it was.</p>
+<p><strong>What the pin does.</strong> Each tone is a square wave, HIGH
+half the time, made by the chip's PWM hardware. After the tone the PWM
+is released and the pin is an output at LOW, whatever <code>PIN</code>
+had made it. A tone of duration 0 doesn't touch the pin. Between tones
+<code>PIN</code> can use it as usual.</p>
+<p><strong>How long the route lasts.</strong> Until the next
+<code>SOUND PIN</code>, <a href="#run">RUN</a>, <a href="#new">NEW</a>
+or <a href="#load">LOAD</a>; each <code>RUN</code> starts on the default
+route. <code>SOUND PIN DEFAULT</code> leaves the old pin an output at
+LOW.</p>
+<p><strong>What to connect.</strong> Use a <em>passive</em> piezo; an
+active buzzer makes its own fixed tone. A loudspeaker or magnetic buzzer
+draws more current than a pin can give and needs a transistor or
+amplifier.</p>
+<p><code>SOUND PIN(4)*100+200,50</code> is still a tone: with a comma
+after it, <code>PIN(4)</code> <a href="#pin">reads the pin</a>.</p>
+<p>See <a href="#play">PLAY</a> for short melodies built from natural
+note names.</p>
 <h2 id="space">SPACE$</h2>
 <p><strong>Function</strong> — <code>SPACE$(n)</code></p>
 <p>A string of <code>n</code> spaces (0–255).</p>
