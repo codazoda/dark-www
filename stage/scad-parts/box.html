@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box and lid - OpenSCAD Parts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Box and lid</h1>
+<p class="about">An open box and a flat lid held on by four #4 screws. Two separate files. Sizes in mm.</p>
+<form></form>
+<div id="out"></div>
+<p class="back"><a href="./">All parts</a></p>
+</main>
+<script src="parts.js"></script>
+<script>
+const mm = n => +n.toFixed(2);
+const withBosses = v => v.bosses;
+const recessDepth = v => v.head_recess === 'countersink' ? (v.head_d - v.clear_d) / 2
+  : v.head_recess === 'counterbore' ? v.counterbore_depth : 0;
+
+// Both files draw the outside with the same code, so they always match.
+const OUTLINE = `outside_w = inside_w + 2*wall;
+outside_d = inside_d + 2*wall;
+
+// Rectangle with rounded corners, from [0, 0]
+module rounded(w, d, r) {
+    if (r > 0) translate([r, r]) offset(r = r) square([w - 2*r, d - 2*r]);
+    else square([w, d]);
+}
+
+// Puts its children at all four screw positions
+module at_screws() {
+    c = wall + boss_inset;
+    for (x = [c, outside_w - c], y = [c, outside_d - c]) translate([x, y, 0]) children();
+}
+`;
+
+part({
+  id: 'box',
+  fields: [
+    'Box',
+    ['inside_w', 'Inside width (a)', 80, { step: 1, note: 'Wall to wall' }],
+    ['inside_d', 'Inside depth (b)', 60, { step: 1, note: 'Wall to wall' }],
+    ['inside_h', 'Inside height', 30, { step: 1, note: 'Floor to top edge' }],
+    ['wall', 'Wall thickness', 2],
+    ['floor_t', 'Floor thickness', 2],
+    ['corner_r', 'Corner radius', 3, { step: 0.5, zero: true, note: 'Outside' }],
+    'Screws',
+    ['bosses', 'Corner bosses', true, { note: 'Off gives a plain box and a lid with no holes' }],
+    ['boss_d', 'Boss diameter', 6, { step: 0.5, when: withBosses }],
+    ['boss_inset', 'Boss inset', 3, { step: 0.5, when: withBosses, note: 'Inner wall to boss center' }],
+    ['pilot_d', 'Pilot hole diameter', 2.5, { step: 0.05, when: withBosses, note: '#4 self-tap in PLA/PETG; 2.4–2.6 to tune' }],
+    ['pilot_depth', 'Pilot hole depth', 8, { step: 0.5, when: withBosses, note: 'From the top of the boss' }],
+    'Lid',
+    ['lid_t', 'Lid thickness', 2],
+    ['clear_d', 'Clearance hole diameter', 3.3, { when: withBosses, note: '#4 passes freely' }],
+    ['head_recess', 'Head recess', 'countersink', { when: withBosses, choices: ['countersink', 'counterbore', 'plain'] }],
+    ['head_d', 'Head diameter', 5.5, { when: v => v.bosses && v.head_recess !== 'plain', note: '#4 head' }],
+    ['counterbore_depth', 'Counterbore depth', 1.5, { when: v => v.bosses && v.head_recess === 'counterbore' }],
+  ],
+
+  check(v, bad) {
+    const smallest = Math.min(v.inside_w, v.inside_d);
+    if (2 * v.corner_r >= smallest + 2 * v.wall) bad('corner_r', 'Too big for this box.');
+    if (!v.bosses) return;
+
+    if (2 * (v.boss_inset + v.boss_d / 2) >= smallest) bad('boss_inset', 'The bosses overlap. Use a smaller inset or boss, or a bigger box.');
+    if (v.pilot_d >= v.boss_d) bad('pilot_d', 'Must be smaller than the boss.');
+    if (v.pilot_depth >= v.inside_h) bad('pilot_depth', 'Must be less than the inside height.');
+
+    // Screw center to the nearest outside edge, allowing for the round corner.
+    const c = v.wall + v.boss_inset;
+    const edge = c < v.corner_r ? v.corner_r - Math.SQRT2 * (v.corner_r - c) : c;
+    if (v.pilot_d / 2 >= edge) bad('boss_inset', 'The pilot hole breaks through the outside of the box. Use a bigger inset or a smaller corner radius.');
+
+    const plain = v.head_recess === 'plain';
+    if (!plain && v.head_d <= v.clear_d) bad('head_d', 'Must be wider than the clearance hole.');
+    if ((plain ? v.clear_d : v.head_d) / 2 >= edge) bad(plain ? 'clear_d' : 'head_d', 'Runs off the edge of the lid. Use a bigger boss inset.');
+    const left = v.lid_t - recessDepth(v);
+    if (!plain && left < 0.8 - 1e-9) {
+      bad('lid_t', `Too thin for the head recess, which needs 0.8 mm of lid under it. Use ${Math.ceil((recessDepth(v) + 0.8) * 10 - 1e-6) / 10} mm or more.`);
+    }
+  },
+
+  notes(v) {
+    if (!v.bosses) return [];
+    const clear = 2 * (v.boss_inset + v.boss_d / 2);
+    // How much lid is under the screw's reference point: a flat head is
+    // measured from its top, a pan head from its underside.
+    const under = v.head_recess === 'counterbore' ? v.lid_t - v.counterbore_depth : v.lid_t;
+    const screw = (name, length) => {
+      const bite = length - under;
+      const flag = bite <= 0 ? ' (too short, doesn’t reach)'
+        : bite < 3 ? ' (too little, want 3 mm)'
+        : bite > v.pilot_depth ? ' (too long, hits the bottom of the pilot hole)' : ' (OK)';
+      return `${name} goes ${Math.max(bite, 0).toFixed(1)} mm into the boss${flag}`;
+    };
+    return [
+      `Clear area between bosses: ${mm(v.inside_w - clear)} × ${mm(v.inside_d - clear)} mm.`,
+      `Screws: ${screw('1/4"', 6.35)}; ${screw('3/8"', 9.525)}.`,
+    ];
+  },
+
+  files(v, header) {
+    const vars = names => names.map(n => `${n} = ${lit(v[n])};\n`).join('');
+    const box = ['inside_w', 'inside_d', 'inside_h', 'wall', 'floor_t', 'corner_r', 'bosses', 'boss_d', 'boss_inset', 'pilot_d', 'pilot_depth'];
+    const lid = ['inside_w', 'inside_d', 'wall', 'corner_r', 'lid_t', 'bosses', 'boss_inset', 'clear_d', 'head_recess', 'head_d', 'counterbore_depth'];
+    return [{
+      label: 'Box',
+      name: `box-${v.inside_w}x${v.inside_d}x${v.inside_h}.scad`,
+      scad: header('Box: open top, with screw bosses in the corners', box) + vars(box) +
+`$fn = 48;
+
+${OUTLINE}
+outside_h = floor_t + inside_h;
+
+// One boss from above, filled out to both walls
+module boss_shape() {
+    c = wall + boss_inset;
+    r = boss_d/2;
+    translate([c, c]) circle(r = r);
+    square([c, c + r]);
+    square([c + r, c]);
+}
+
+module box() {
+    difference() {
+        union() {
+            // Floor
+            linear_extrude(floor_t) rounded(outside_w, outside_d, corner_r);
+            // Walls and bosses
+            linear_extrude(outside_h) {
+                difference() {
+                    rounded(outside_w, outside_d, corner_r);
+                    translate([wall, wall]) rounded(inside_w, inside_d, max(corner_r - wall, 0));
+                }
+                if (bosses) intersection() {
+                    rounded(outside_w, outside_d, corner_r);
+                    for (i = [0, 1], j = [0, 1])
+                        translate([i*outside_w, j*outside_d]) mirror([i, 0]) mirror([0, j]) boss_shape();
+                }
+            }
+        }
+        // Pilot holes
+        if (bosses) at_screws()
+            translate([0, 0, outside_h - pilot_depth]) cylinder(d = pilot_d, h = pilot_depth + 1);
+    }
+}
+
+difference() {
+    box();
+    // Add cutouts here, e.g.:
+    // translate([wall + 10, -1, floor_t + 5]) cube([12, wall + 2, 6]);
+}
+`,
+    }, {
+      label: 'Lid',
+      name: `lid-${v.inside_w}x${v.inside_d}.scad`,
+      scad: header('Lid: flat plate that screws to the box bosses', lid) + vars(lid)
+        .replace(/^(head_recess = .*)$/m, '$1  // [countersink, counterbore, plain]') +
+`$fn = 48;
+
+${OUTLINE}
+// Screw hole with its head recess, cut from the top face.
+// Cuts run past the faces so they come out clean.
+module screw_hole() {
+    translate([0, 0, -1]) cylinder(d = clear_d, h = lid_t + 2);
+    if (head_recess == "countersink") {
+        depth = (head_d - clear_d)/2;  // 90 degree cone
+        translate([0, 0, lid_t - depth]) cylinder(d1 = clear_d, d2 = head_d + 2, h = depth + 1);
+    }
+    if (head_recess == "counterbore")
+        translate([0, 0, lid_t - counterbore_depth]) cylinder(d = head_d, h = counterbore_depth + 1);
+}
+
+module lid() {
+    difference() {
+        linear_extrude(lid_t) rounded(outside_w, outside_d, corner_r);
+        if (bosses) at_screws() screw_hole();
+    }
+}
+
+difference() {
+    lid();
+    // Add cutouts here, e.g.:
+    // translate([outside_w/2, outside_d/2, -1]) cylinder(d = 6, h = lid_t + 2);
+}
+`,
+    }];
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peg boss - OpenSCAD Parts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Peg boss</h1>
+<p class="about">A solid standoff. Glue the flange to the floor, push the board over the peg, and dab glue on the tip. Sizes in mm.</p>
+<form></form>
+<div id="out"></div>
+<p class="back"><a href="./">All parts</a></p>
+</main>
+<script src="parts.js"></script>
+<script>
+part({
+  id: 'peg-boss',
+  fields: [
+    ['hole_d', 'Board hole diameter', 2.5, { note: 'Perfboard mounting hole' }],
+    ['peg_clear', 'Peg clearance', 0.3, { step: 0.05, zero: true, note: 'Peg = hole − clearance' }],
+    ['board_t', 'Board thickness', 1.6],
+    ['peg_extra', 'Peg extra', 1.2, { zero: true, note: 'Sticks up past the board, for glue' }],
+    ['post_d', 'Post diameter', 6, { step: 0.5 }],
+    ['standoff', 'Standoff height', 6, { step: 0.5, note: 'Floor to bottom of the board' }],
+    ['flange_d', 'Flange diameter', 10, { step: 0.5 }],
+    ['flange_t', 'Flange thickness', 1],
+    ['fillet_h', 'Fillet height', 1.5],
+    ['count_x', 'Batch columns', 4, { step: 1, int: true }],
+    ['count_y', 'Batch rows', 2, { step: 1, int: true, note: '1 × 1 gives a single boss' }],
+  ],
+  check(v, bad) {
+    const peg = v.hole_d - v.peg_clear;
+    if (peg <= 0.6) bad('peg_clear', 'The peg must be wider than 0.6 mm. Use a bigger hole or less clearance.');
+    if (peg >= v.post_d) bad('post_d', `Must be wider than the ${+peg.toFixed(2)} mm peg, or the board has nothing to rest on.`);
+    if (v.board_t + v.peg_extra <= 0.4) bad('peg_extra', 'Board thickness plus peg extra must be more than 0.4 mm.');
+    if (v.flange_d < v.post_d + 1) bad('flange_d', 'Must be at least 1 mm wider than the post.');
+    if (v.flange_t + v.fillet_h > v.standoff) bad('standoff', 'Must be at least the flange thickness plus the fillet height.');
+  },
+  files: (v, header) => [{
+    label: 'Peg boss',
+    name: `peg-boss-${v.post_d}x${v.flange_d}.scad`,
+    scad: header('Peg boss: solid standoff with a peg for a board mounting hole',
+      ['count_x', 'count_y', 'hole_d', 'peg_clear', 'board_t', 'peg_extra', 'post_d', 'standoff', 'flange_d', 'flange_t', 'fillet_h']) +
+`batch = ${v.count_x * v.count_y > 1}; count_x = ${v.count_x}; count_y = ${v.count_y};
+hole_d = ${v.hole_d}; peg_clear = ${v.peg_clear}; board_t = ${v.board_t}; peg_extra = ${v.peg_extra};
+post_d = ${v.post_d}; standoff = ${v.standoff};
+flange_d = ${v.flange_d}; flange_t = ${v.flange_t}; fillet_h = ${v.fillet_h};
+$fn = 48;
+
+peg_d = hole_d - peg_clear;
+peg_h = board_t + peg_extra;
+
+module boss() {
+    cylinder(d = flange_d, h = flange_t);
+    translate([0, 0, flange_t]) cylinder(d1 = flange_d - 1, d2 = post_d, h = fillet_h);
+    cylinder(d = post_d, h = standoff);
+    translate([0, 0, standoff]) {
+        cylinder(d = peg_d, h = peg_h - 0.4);
+        translate([0, 0, peg_h - 0.4]) cylinder(d1 = peg_d, d2 = peg_d - 0.6, h = 0.4);
+    }
+}
+
+if (batch) {
+    sp = flange_d + 3;
+    for (i = [0:count_x-1], j = [0:count_y-1]) translate([i*sp, j*sp, 0]) boss();
+} else boss();
+`,
+  }],
+});
+</script>
+</body>
+</html>
