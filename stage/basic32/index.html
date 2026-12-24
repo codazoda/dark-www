@@ -2064,17 +2064,21 @@ from 0 to 63</td>
 <h2 id="play">PLAY</h2>
 <p><strong>Statement</strong> — <code>PLAY string-expression</code></p>
 <p>Plays a short melody: a whitespace-separated string of natural note
-names <code>C D E F G A B</code>, each lasting 250ms. <code>O</code> and
-a digit from 0 to 9 select the octave. Uppercase and lowercase work the
-same. Uses the same tone playback as <a href="#sound">SOUND</a>, so a
-target with no sound hardware stays silent but keeps the same
-timing.</p>
+names <code>C D E F G A B</code>. <code>O</code> and a digit from 0 to 9
+select the octave, and <code>L</code> and a number from 1 to 64 the note
+length. Uppercase and lowercase work the same. Uses the same tone
+playback as <a href="#sound">SOUND</a>, so a target with no sound
+hardware stays silent but keeps the same timing.</p>
 <h3 id="examples-63">Examples</h3>
 <pre class="basic"><code>PLAY &quot;C D E F G&quot;
 PLAY &quot;O3C&quot;
-PLAY &quot;O3C D O5 E&quot;</code></pre>
-<p>(five quarter-second notes in octave 4; the C below middle C; then C
-and D in octave 3 and E in octave 5)</p>
+PLAY &quot;O3C D O5 E&quot;
+PLAY &quot;O3L2C D E&quot;
+PLAY &quot;O3L2C C8 C O4C O5L4C C&quot;</code></pre>
+<p>(five quarter notes in octave 4; the C below middle C; C and D in
+octave 3 and E in octave 5; three half notes in octave 3; then a half
+note, an eighth note and two more half notes, the last in octave 4, and
+two quarter notes in octave 5)</p>
 <h3 id="comments-60">Comments</h3>
 <p><strong>Octaves.</strong> Each <code>PLAY</code> starts in octave 4.
 A selector applies to every note after it in the string, until the next
@@ -2204,14 +2208,52 @@ middle C is C4, and A4 is 440 Hz. An 88-key piano goes from A0 to C8;
 notes in octaves 0 and 1 audibly out of tune, by up to about 0.4 of a
 semitone. A small piezo plays the lowest octaves as clicks or not at
 all, and the top of octave 9 is beyond many people's hearing.</p>
+<p><strong>Lengths.</strong> <code>L</code> and a number set the length
+of every note after it in the string, until the next <code>L</code>:
+<code>L1</code> is a whole note, <code>L2</code> a half, <code>L4</code>
+a quarter, <code>L8</code> an eighth, and any other number up to 64
+works too. Each <code>PLAY</code> starts at <code>L4</code>. A number
+straight after a note is the length of that note only, so in
+<code>L2C C8 C</code> the second C is an eighth note and the third a
+half note again.</p>
+<table>
+<thead>
+<tr>
+<th>Length</th>
+<th><code>L1</code></th>
+<th><code>L2</code></th>
+<th><code>L4</code></th>
+<th><code>L8</code></th>
+<th><code>L16</code></th>
+<th><code>L32</code></th>
+<th><code>L64</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Milliseconds</td>
+<td>1000</td>
+<td>500</td>
+<td>250</td>
+<td>125</td>
+<td>63</td>
+<td>31</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>The time is 1000 ms divided by the number, to the nearest
+millisecond. <code>O</code> and <code>L</code> can come in either order
+before a note: <code>O3L2C</code> and <code>L2O3C</code> are the
+same.</p>
 <p><strong>Errors.</strong> The whole string is validated before
-anything plays. An unknown token (a sharp or flat, a rest, an
-<code>O</code> without exactly one digit, two notes with no space
-between them) is <code>?SYNTAX ERROR</code> with no partial melody.
-Sharps/flats, tempo, rests and note lengths are out of scope for this
-version. On a target with no speaker each note waits its length
-silently, the same way <a href="#sound">SOUND</a> does. <a
-href="#sound"><code>SOUND PIN</code></a> plays the notes on a GPIO
+anything plays. An unknown token (a sharp or flat, a rest, a dotted
+note, an <code>O</code> without exactly one digit, a length outside 1 to
+64, two notes with no space between them) is <code>?SYNTAX ERROR</code>
+with no partial melody. Sharps/flats, tempo, rests and dotted notes are
+out of scope for this version. On a target with no speaker each note
+waits its length silently, the same way <a href="#sound">SOUND</a> does.
+<a href="#sound"><code>SOUND PIN</code></a> plays the notes on a GPIO
 pin.</p>
 <h2 id="pmap">PMAP</h2>
 <p><strong>Function</strong> — <code>PMAP(value, mode)</code></p>
