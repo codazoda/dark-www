@@ -116,30 +116,28 @@ href="#inkey">INKEY</a> · <a href="#inkey-1">INKEY$</a> · <a
 href="#input">INPUT</a> · <a href="#input-1">INPUT$</a> · <a
 href="#instr">INSTR</a> · <a href="#int">INT</a> · <a
 href="#kill">KILL</a> · <a href="#lcase">LCASE$</a> · <a
-href="#led">LED</a> · <a href="#left">LEFT$</a> · <a href="#len">LEN</a>
-· <a href="#let">LET</a> · <a href="#line">LINE</a> · <a
-href="#list">LIST</a> · <a href="#load">LOAD</a> · <a
-href="#loc">LOC</a> · <a href="#locate">LOCATE</a> · <a
-href="#lof">LOF</a> · <a href="#log">LOG</a> · <a
-href="#logical-operators">Logical Operators</a> · <a
-href="#merge">MERGE</a> · <a href="#mid">MID$</a> · <a
-href="#motion">MOTION</a> · <a href="#name">NAME</a> · <a
-href="#new">NEW</a> · <a href="#oct">OCT$</a> · <a href="#on">ON</a> ·
-<a href="#on-error-goto">ON ERROR GOTO</a> · <a href="#open">OPEN</a> ·
-<a href="#paint">PAINT</a> · <a href="#palette">PALETTE</a> · <a
-href="#pause">PAUSE</a> · <a href="#pin">PIN</a> · <a
+href="#left">LEFT$</a> · <a href="#len">LEN</a> · <a href="#let">LET</a>
+· <a href="#line">LINE</a> · <a href="#list">LIST</a> · <a
+href="#load">LOAD</a> · <a href="#loc">LOC</a> · <a
+href="#locate">LOCATE</a> · <a href="#lof">LOF</a> · <a
+href="#log">LOG</a> · <a href="#logical-operators">Logical Operators</a>
+· <a href="#merge">MERGE</a> · <a href="#mid">MID$</a> · <a
+href="#name">NAME</a> · <a href="#new">NEW</a> · <a href="#oct">OCT$</a>
+· <a href="#on">ON</a> · <a href="#on-error-goto">ON ERROR GOTO</a> · <a
+href="#open">OPEN</a> · <a href="#paint">PAINT</a> · <a
+href="#palette">PALETTE</a> · <a href="#pause">PAUSE</a> · <a
 href="#play">PLAY</a> · <a href="#pmap">PMAP</a> · <a
 href="#point">POINT</a> · <a href="#pos">POS</a> · <a
 href="#power-off">POWER OFF</a> · <a href="#preset">PRESET</a> · <a
 href="#print">PRINT</a> · <a href="#pset">PSET</a> · <a
 href="#put">PUT</a> · <a href="#randomize">RANDOMIZE</a> · <a
-href="#read">READ</a> · <a href="#reboot">REBOOT</a> · <a
-href="#rem">REM</a> · <a href="#renum">RENUM</a> · <a
-href="#reset">RESET</a> · <a href="#restore">RESTORE</a> · <a
-href="#resume">RESUME</a> · <a href="#return">RETURN</a> · <a
-href="#rgb">RGB</a> · <a href="#right">RIGHT$</a> · <a
-href="#rnd">RND</a> · <a href="#run">RUN</a> · <a href="#save">SAVE</a>
-· <a href="#screen">SCREEN</a> · <a href="#sgn">SGN</a> · <a
+href="#read">READ</a> · <a href="#rem">REM</a> · <a
+href="#renum">RENUM</a> · <a href="#reset">RESET</a> · <a
+href="#restore">RESTORE</a> · <a href="#resume">RESUME</a> · <a
+href="#return">RETURN</a> · <a href="#rgb">RGB</a> · <a
+href="#right">RIGHT$</a> · <a href="#rnd">RND</a> · <a
+href="#run">RUN</a> · <a href="#save">SAVE</a> · <a
+href="#screen">SCREEN</a> · <a href="#sgn">SGN</a> · <a
 href="#sin">SIN</a> · <a href="#sleep">SLEEP</a> · <a
 href="#sound">SOUND</a> · <a href="#space">SPACE$</a> · <a
 href="#spc">SPC</a> · <a href="#sqr">SQR</a> · <a href="#stop">STOP</a>
@@ -215,8 +213,7 @@ same path as <a href="#sound">SOUND</a>.</p>
 <pre class="basic"><code>10 PRINT &quot;DONE&quot;: BEEP</code></pre>
 <h3 id="comments-4">Comments</h3>
 <p>Blocks for the beep's length like <code>SOUND</code>. On a target
-with no speaker the program still waits that long. <a
-href="#sound"><code>SOUND PIN</code></a> plays it on a GPIO pin.</p>
+with no speaker the program still waits that long.</p>
 <h2 id="bload">BLOAD</h2>
 <p><strong>Statement</strong> — <code>BLOAD "FILE"[, x, y]</code></p>
 <p>Draws a BMP image file onto the graphics screen with its top-left
@@ -596,12 +593,9 @@ it comes back on. Keys and buttons keep arriving for <a
 href="#inkey">INKEY</a> and <a href="#input">INPUT</a>, but they never
 turn the display on by themselves; that is up to the program. On the
 Hosyond ESP32-S3 it puts the LCD panel to sleep and switches its
-backlight off. On the ESP32-S3-Touch-AMOLED-2.06 it puts the AMOLED
-panel to sleep (Sleep In), which saves about 2 mA. The desktop build
-blanks its window. On the other boards it does nothing yet, and on a
-board with no display it is a harmless no-op. With <a
-href="#motion">MOTION</a>, a program can switch the screen off while the
-board is still. For a full power-down, use <a href="#power-off">POWER
+backlight off. The desktop build blanks its window. On the other boards
+it does nothing yet, and on a board with no display it is a harmless
+no-op. For a full power-down, use <a href="#power-off">POWER
 OFF</a>.</p>
 <h2 id="edit">EDIT</h2>
 <p><strong>Command</strong> — <code>EDIT line</code></p>
@@ -1192,103 +1186,16 @@ function's argument, or either side of a string <a href="#ifthen">IF</a>
 comparison. A number argument is <code>?TYPE MISMATCH ERROR</code>. Case
 conversion is not locale- or Unicode-aware. The upper-case form is <a
 href="#ucase">UCASE$</a>.</p>
-<h2 id="led">LED</h2>
-<p><strong>Statement</strong></p>
-<table>
-<thead>
-<tr>
-<th>Syntax</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>LED ON</code></td>
-<td>Turns the User LED on: dim white, <code>RGB(16,16,16)</code>, on an
-RGB LED.</td>
-</tr>
-<tr>
-<td><code>LED OFF</code></td>
-<td>Turns it off.</td>
-</tr>
-<tr>
-<td><code>LED RGB(r,g,b)</code></td>
-<td>Sets its color. Each value is 0 to 255 and is used as given.</td>
-</tr>
-</tbody>
-</table>
-<p>Controls the board's User LED without needing to know its pin or how
-it is wired.</p>
-<h3 id="examples-46">Examples</h3>
-<p>Blink, half a second on and half a second off:</p>
-<pre class="basic"><code>10 LED ON
-20 PAUSE 5
-30 LED OFF
-40 PAUSE 5
-50 GOTO 10</code></pre>
-<p>Fade up to red on an RGB LED:</p>
-<pre class="basic"><code>10 FOR I=0 TO 255
-20 LED RGB(I,0,0)
-30 PAUSE 0.1
-40 NEXT I</code></pre>
-<h3 id="comments-42">Comments</h3>
-<table>
-<thead>
-<tr>
-<th>Board</th>
-<th>User LED</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>XIAO ESP32-C6</td>
-<td>single color, on GPIO 15</td>
-</tr>
-<tr>
-<td>ESP32-WROOM-32</td>
-<td>single color, on GPIO 2</td>
-</tr>
-<tr>
-<td>Hosyond ESP32-S3</td>
-<td>RGB</td>
-</tr>
-<tr>
-<td>RP2350-PiZero, both AMOLED watches, desktop</td>
-<td>none: <code>LED</code> does nothing</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Single-color LEDs</strong> turn fully on for any color except
-<code>RGB(0,0,0)</code>, so a fade is just on.</p>
-<p><strong>With <a href="#pin">PIN</a>.</strong> On the XIAO ESP32-C6,
-<code>PIN 15</code> controls the same LED, and whichever statement ran
-last wins. <code>LED</code> leaves the pin set up as an output, so
-<code>PIN 15, LOW</code> works straight after it. That LED is
-active-low: LOW turns it on. On the ESP32-WROOM-32 it is
-<code>PIN 2</code>, and HIGH turns it on.</p>
-<p><strong>How long it lasts.</strong> The LED stays as set when a
-program ends and through the next <a href="#run">RUN</a>. BREAK
-(<code>Ctrl-C</code>), <a href="#new">NEW</a> and <a
-href="#load">LOAD</a> turn it off if <code>LED</code> had set it. <a
-href="#cont">CONT</a> after a BREAK doesn't turn it back on; the
-program's next <code>LED</code> statement does. <a href="#stop">STOP</a>
-leaves it as set.</p>
-<p><strong>At startup</strong> the LED flashes for a tenth of a second
-before the boot program runs. In safe mode it blinks until you use
-<code>LED</code>.</p>
-<p>A value outside 0 to 255 is <code>?ILLEGAL QUANTITY ERROR</code>.
-<code>LED</code> can still be a variable name: <code>LED = 15</code>
-works.</p>
 <h2 id="left">LEFT$</h2>
 <p><strong>Function</strong> — <code>LEFT$(s$, n)</code></p>
 <p>Returns the first <code>n</code> bytes of string expression
 <code>s$</code>. <code>n</code> is converted to an integer.</p>
-<h3 id="examples-47">Examples</h3>
+<h3 id="examples-46">Examples</h3>
 <pre class="basic"><code>PRINT LEFT$(&quot;PROGRAM&quot;, 4)
 PRINT LEFT$(&quot;HI&quot;, 0)
 PRINT LEFT$(&quot;HI&quot;, 99)</code></pre>
 <p>Output: <code>PROG</code>, `` (empty), <code>HI</code></p>
-<h3 id="comments-43">Comments</h3>
+<h3 id="comments-42">Comments</h3>
 <p><code>n</code> of <code>0</code> returns <code>""</code>; an
 <code>n</code> larger than the string returns the whole string. A
 negative <code>n</code> is <code>?ILLEGAL QUANTITY ERROR</code>. The
@@ -1299,11 +1206,11 @@ href="#mid">MID$</a>.</p>
 <p><strong>Function</strong> — <code>LEN(s$)</code></p>
 <p>Returns the length of string expression <code>s$</code> in bytes, as
 a number.</p>
-<h3 id="examples-48">Examples</h3>
+<h3 id="examples-47">Examples</h3>
 <pre class="basic"><code>PRINT LEN(&quot;HELLO&quot;)
 A$ = &quot;&quot;:PRINT LEN(A$)</code></pre>
 <p>Output: <code>5</code>, <code>0</code></p>
-<h3 id="comments-44">Comments</h3>
+<h3 id="comments-43">Comments</h3>
 <p>Counts bytes, not decoded characters. The argument must be a string;
 a number is <code>?TYPE MISMATCH ERROR</code>.</p>
 <h2 id="let">LET</h2>
@@ -1312,7 +1219,7 @@ a number is <code>?TYPE MISMATCH ERROR</code>.</p>
 <code>LET</code> keyword is optional; <code>var=expr</code> alone works
 identically. A <code>var</code> ending in <code>$</code> takes a string
 expression; any other <code>var</code> takes a numeric expression.</p>
-<h3 id="examples-49">Examples</h3>
+<h3 id="examples-48">Examples</h3>
 <pre class="basic"><code>LET X=5
 PRINT X
 Y=10
@@ -1320,7 +1227,7 @@ PRINT Y
 NAME$ = &quot;JOEL&quot;
 PRINT NAME$</code></pre>
 <p>Output: <code>5</code>, <code>10</code>, <code>JOEL</code></p>
-<h3 id="comments-45">Comments</h3>
+<h3 id="comments-44">Comments</h3>
 <p>Names are case-insensitive and created automatically the first time
 they are assigned or read — a numeric name starts at <code>0</code>, a
 string name at <code>""</code>. Assigning a string to a numeric name, or
@@ -1331,20 +1238,18 @@ rules and the string expression grammar.</p>
 <p><strong>Statement</strong> —
 <code>LINE (x1,y1)-(x2,y2)[,color][,B|BF]</code> or
 <code>LINE -(x2,y2)[,color]</code></p>
-<p>Draws a one-pixel-wide line between two pixel coordinates on the
-graphics surface, in the given <code>color</code> (default: the current
-<a href="#color">COLOR</a> foreground; write <code>,B</code> or
+<p>Draws a one-pixel-wide line between two integer pixel coordinates on
+the graphics surface, in the given <code>color</code> (default: the
+current <a href="#color">COLOR</a> foreground; write <code>,B</code> or
 <code>,BF</code> alone for a default-color rectangle). Coordinates start
-at <code>(0,0)</code> in the top-left. A fractional coordinate is
-rounded to the nearest pixel (.5 rounds up), here and in every other
-graphics statement and <code>POINT</code>. With <code>,B</code>, draws
-the rectangle having <code>(x1,y1)</code> and <code>(x2,y2)</code> as
+at <code>(0,0)</code> in the top-left. With <code>,B</code>, draws the
+rectangle having <code>(x1,y1)</code> and <code>(x2,y2)</code> as
 opposite corners as a one-pixel border instead. With <code>,BF</code>,
 draws that same rectangle filled solid. The continuation form, a leading
 <code>-</code> with no first point, draws from the previous successful
 <code>LINE</code>'s second endpoint — see "Current graphics position"
 below.</p>
-<h3 id="examples-50">Examples</h3>
+<h3 id="examples-49">Examples</h3>
 <pre class="basic"><code>SCREEN 1
 LINE (0,0)-(10,10),2
 LINE (0,0)-(10,10),RGB(40,200,80)
@@ -1354,7 +1259,7 @@ LINE (20,20)-(90,40),2,BF</code></pre>
 <pre class="basic"><code>LINE (50,10)-(10,80),4
 LINE -(90,80),4
 LINE -(50,10),4</code></pre>
-<h3 id="comments-46">Comments</h3>
+<h3 id="comments-45">Comments</h3>
 <p>Only valid in <a href="#screen">SCREEN</a> 1 — using it in screen 0
 is <code>?ILLEGAL IN SCREEN 0 ERROR</code>. <code>color</code> is either
 a palette index 0 through 255, or a value returned by <a
@@ -1404,14 +1309,14 @@ segment's start point, as in the example above.</p>
 <p><strong>Command</strong> — <code>LIST</code></p>
 <p>Prints every stored program line, in line-number order, as
 <code>&lt;number&gt; &lt;text&gt;</code>.</p>
-<h3 id="examples-51">Examples</h3>
+<h3 id="examples-50">Examples</h3>
 <pre class="basic"><code>10 PRINT &quot;HELLO&quot;
 20 GOTO 10
 LIST</code></pre>
 <p>Output:</p>
 <pre><code>10 PRINT &quot;HELLO&quot;
 20 GOTO 10</code></pre>
-<h3 id="comments-47">Comments</h3>
+<h3 id="comments-46">Comments</h3>
 <p>Prints nothing if no lines are stored. See <a href="#new">NEW</a>, <a
 href="#run">RUN</a>.</p>
 <h2 id="load">LOAD</h2>
@@ -1421,11 +1326,11 @@ href="#run">RUN</a>.</p>
 href="#new">NEW</a> does. The program is not run; use <a
 href="#run">RUN</a> afterward, or <code>RUN "FILE"</code> to load and
 run in one step.</p>
-<h3 id="examples-52">Examples</h3>
+<h3 id="examples-51">Examples</h3>
 <pre class="basic"><code>LOAD &quot;PONG&quot;
 LIST
 RUN</code></pre>
-<h3 id="comments-48">Comments</h3>
+<h3 id="comments-47">Comments</h3>
 <p>The file is read and checked in full before anything changes. A
 missing file reports <code>?FILE NOT FOUND ERROR</code>. A file larger
 than 64 KiB reports <code>?FILE TOO LARGE ERROR</code>. A file with a
@@ -1447,14 +1352,14 @@ to output file <code>n</code>. See <a href="#open">OPEN</a>.</p>
 <p><strong>Statement</strong> — <code>LOCATE row,col</code></p>
 <p>Moves the active screen's text cursor to a 1-based row and column
 before the next <a href="#print">PRINT</a>.</p>
-<h3 id="examples-53">Examples</h3>
+<h3 id="examples-52">Examples</h3>
 <pre class="basic"><code>CLS
 LOCATE 2,3
 PRINT &quot;X&quot;</code></pre>
 <pre class="basic"><code>SCREEN 1
 LOCATE 5,10
 PRINT &quot;SCORE:&quot;;SCORE</code></pre>
-<h3 id="comments-49">Comments</h3>
+<h3 id="comments-48">Comments</h3>
 <p>In <a href="#screen">SCREEN</a> 0 it positions the text console's
 cursor; in SCREEN 1 it positions the graphics text cursor, whose cells
 are <a href="#gfontw">GFONTW</a> × <a href="#gfonth">GFONTH</a> pixels,
@@ -1477,7 +1382,7 @@ href="#exp">EXP</a>.</p>
 <p><strong>Command</strong> — <code>MERGE "FILE"</code></p>
 <p>Adds the lines of a saved program to the one in memory. Where both
 have the same line number, the file's line wins. Variables are kept.</p>
-<h3 id="comments-50">Comments</h3>
+<h3 id="comments-49">Comments</h3>
 <p>The file is checked in full first, like <a href="#load">LOAD</a>: a
 file that isn't a valid program is <code>?BAD FILE ERROR</code> and
 changes nothing.</p>
@@ -1487,12 +1392,12 @@ changes nothing.</p>
 <code>s$</code>, beginning at 1-based position <code>start</code>.
 <code>start</code> and <code>length</code> are converted to
 integers.</p>
-<h3 id="examples-54">Examples</h3>
+<h3 id="examples-53">Examples</h3>
 <pre class="basic"><code>PRINT MID$(&quot;PROGRAM&quot;, 2, 3)
 PRINT MID$(&quot;PROGRAM&quot;, 4, 99)
 PRINT MID$(&quot;PROGRAM&quot;, 20, 3)</code></pre>
 <p>Output: <code>ROG</code>, <code>GRAM</code>, `` (empty)</p>
-<h3 id="comments-51">Comments</h3>
+<h3 id="comments-50">Comments</h3>
 <p>Position <code>1</code> is the first byte. A <code>start</code> past
 the end returns <code>""</code>; a <code>length</code> that runs past
 the end is clipped to what remains. A <code>start</code> below
@@ -1513,12 +1418,12 @@ href="#save">SAVE</a>.</p>
 <p>Clears the stored program and all variables — numeric and string, the
 latter's storage freed — and resets to <a href="#screen">SCREEN</a> 0.
 Saved files are not touched.</p>
-<h3 id="examples-55">Examples</h3>
+<h3 id="examples-54">Examples</h3>
 <pre class="basic"><code>10 PRINT &quot;A&quot;
 NEW
 LIST</code></pre>
 <p>Output: nothing (the program is gone)</p>
-<h3 id="comments-52">Comments</h3>
+<h3 id="comments-51">Comments</h3>
 <p>Irreversible — there's no undo. The program lives in RAM until it is
 <a href="#save">SAVE</a>d, so <code>NEW</code> or a power cycle discards
 any unsaved work. To keep a copy, <code>SAVE</code> it first, then
@@ -1535,7 +1440,7 @@ or <code>ON n GOSUB line[, line...]</code></p>
 <code>n</code> is rounded; <code>0</code> or a number past the end of
 the list does nothing and the program carries on with the next
 statement.</p>
-<h3 id="examples-56">Examples</h3>
+<h3 id="examples-55">Examples</h3>
 <pre class="basic"><code>10 FOR I=1 TO 3
 20 ON I GOSUB 100,200,300
 30 NEXT
@@ -1544,7 +1449,7 @@ statement.</p>
 200 PRINT &quot;TWO&quot;: RETURN
 300 PRINT &quot;THREE&quot;: RETURN</code></pre>
 <p>Output: <code>ONE</code>, <code>TWO</code>, <code>THREE</code></p>
-<h3 id="comments-53">Comments</h3>
+<h3 id="comments-52">Comments</h3>
 <p>A negative <code>n</code> or one above 255 is
 <code>?ILLEGAL QUANTITY ERROR</code>. <code>ON</code> works only in a
 program. <a href="#renum">RENUM</a> updates the line numbers in the
@@ -1557,7 +1462,7 @@ program doesn't stop it: no message is shown, and execution jumps to
 holding the error's number and <a href="#erl">ERL</a> the line it
 happened in. The handler ends with <a href="#resume">RESUME</a>.
 <code>ON ERROR GOTO 0</code> turns trapping off again.</p>
-<h3 id="examples-57">Examples</h3>
+<h3 id="examples-56">Examples</h3>
 <pre class="basic"><code>10 ON ERROR GOTO 100
 20 OPEN &quot;LOG.TXT&quot; FOR OUTPUT AS #1
 30 PRINT #1, &quot;HELLO&quot;
@@ -1567,7 +1472,7 @@ happened in. The handler ends with <a href="#resume">RESUME</a>.
 100 PRINT &quot;SAVE FAILED, ERROR &quot;;ERR
 110 RESUME 60</code></pre>
 <p>Output, when storage is full: <code>SAVE FAILED, ERROR 61</code></p>
-<h3 id="comments-54">Comments</h3>
+<h3 id="comments-53">Comments</h3>
 <p><strong>While a handler runs, trapping is paused.</strong> An error
 inside the handler stops the program with its message, as if there were
 no handler. So does <code>ON ERROR GOTO 0</code> inside a handler, which
@@ -1720,14 +1625,8 @@ BASIC32 has are numbered from 100.</p>
 <tr>
 <td style="text-align: right;">29</td>
 <td>WHILE WITHOUT WEND</td>
-<td style="text-align: right;">109</td>
-<td>UNSUPPORTED</td>
-</tr>
-<tr>
-<td style="text-align: right;">110</td>
-<td>PIN NOT CONFIGURED</td>
-<td style="text-align: right;">111</td>
-<td>HARDWARE</td>
+<td style="text-align: right;"></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1754,7 +1653,7 @@ href="#lof">LOF</a><code>(n)</code> report on it.</li>
 <li><a href="#close">CLOSE</a> <code>#n</code> closes it; <a
 href="#reset">RESET</a> closes all.</li>
 </ul>
-<h3 id="examples-58">Examples</h3>
+<h3 id="examples-57">Examples</h3>
 <pre class="basic"><code>10 OPEN &quot;SCORES.TXT&quot; FOR OUTPUT AS #1
 20 WRITE #1, &quot;ANN&quot;, 90
 30 WRITE #1, &quot;BOB&quot;, 75
@@ -1766,7 +1665,7 @@ href="#reset">RESET</a> closes all.</li>
 90 WEND
 100 CLOSE</code></pre>
 <p>Output: <code>ANN 90</code>, <code>BOB 75</code></p>
-<h3 id="comments-55">Comments</h3>
+<h3 id="comments-54">Comments</h3>
 <p>Files are kept whole in memory while open, up to 64 KB each: an input
 file is read in full when it opens, and an output file is written in one
 step when it closes — so a file written but never closed is never saved.
@@ -1798,7 +1697,7 @@ the graphics surface reachable from the zero-based pixel
 fill then stops at any pixel already that color.
 <code>PAINT (x,y)</code> alone uses the current <a
 href="#color">COLOR</a> foreground for both fill and border.</p>
-<h3 id="examples-59">Examples</h3>
+<h3 id="examples-58">Examples</h3>
 <pre class="basic"><code>SCREEN 1
 LINE (50,10)-(10,80),4
 LINE -(90,80),4
@@ -1809,7 +1708,7 @@ drawn in the same color as the fill still contains it):</p>
 <pre class="basic"><code>SCREEN 1
 LINE (10,10)-(100,50),2,B
 PAINT (50,30),2</code></pre>
-<h3 id="comments-56">Comments</h3>
+<h3 id="comments-55">Comments</h3>
 <p>Only valid in <a href="#screen">SCREEN</a> 1 — using it in screen 0
 is <code>?ILLEGAL IN SCREEN 0 ERROR</code>. <code>fill</code> and
 <code>border</code> are each a palette index 0–255 or an <a
@@ -1835,7 +1734,7 @@ color.</li>
 <li><code>PALETTE index</code> — restores that one entry's default.</li>
 <li><code>PALETTE</code> — restores all 256 defaults.</li>
 </ul>
-<h3 id="examples-60">Examples</h3>
+<h3 id="examples-59">Examples</h3>
 <pre class="basic"><code>10 SCREEN 1
 20 COLOR 5
 30 CIRCLE (GWIDTH/2,GHEIGHT/2),GHEIGHT/3
@@ -1850,7 +1749,7 @@ redrawn, then returns to magenta.</p>
 PALETTE 1, 14               : REM index 1 shows yellow
 PALETTE 5                   : REM index 5 is magenta again
 PALETTE                     : REM every entry back to the VGA default</code></pre>
-<h3 id="comments-57">Comments</h3>
+<h3 id="comments-56">Comments</h3>
 <p>The screen stores a palette index per pixel and per text cell, not a
 color, so a change shows on everything already drawn in that index at
 the next refresh — without redrawing it — and on everything drawn in it
@@ -1878,383 +1777,34 @@ SCREEN 0 console alone.</p>
 <p><strong>Statement</strong> — <code>PAUSE n</code></p>
 <p>Blocks for <code>n</code> tenths of a second — <code>PAUSE 10</code>
 is one second, the classic- BASIC convention.</p>
-<h3 id="examples-61">Examples</h3>
+<h3 id="examples-60">Examples</h3>
 <pre class="basic"><code>PAUSE 10</code></pre>
 <p>(pauses for one second)</p>
-<h3 id="comments-58">Comments</h3>
+<h3 id="comments-57">Comments</h3>
 <p><code>n</code> is a full expression, so fractional values work
 (<code>PAUSE 5</code> is half a second). Shares its underlying delay
 with <a href="#sleep">SLEEP</a>.</p>
-<h2 id="pin">PIN</h2>
-<p><strong>Statement and function</strong></p>
-<table>
-<thead>
-<tr>
-<th>Syntax</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>PIN pin, OUTPUT [, level]</code></td>
-<td>Makes the pin an output that starts at <code>level</code> (LOW when
-left out).</td>
-</tr>
-<tr>
-<td><code>PIN pin, INPUT</code></td>
-<td>Makes the pin an input with no pull resistor.</td>
-</tr>
-<tr>
-<td><code>PIN pin, INPUT PULLUP</code></td>
-<td>Input with the chip's pull-up: reads HIGH until something pulls it
-LOW.</td>
-</tr>
-<tr>
-<td><code>PIN pin, INPUT PULLDOWN</code></td>
-<td>Input with the chip's pull-down: reads LOW until something pulls it
-HIGH.</td>
-</tr>
-<tr>
-<td><code>PIN pin, level</code></td>
-<td>Drives an output HIGH or LOW.</td>
-</tr>
-<tr>
-<td><code>PIN(pin)</code></td>
-<td>Reads an input: 1 for HIGH, 0 for LOW.</td>
-</tr>
-</tbody>
-</table>
-<p>Digital GPIO: switches LEDs, relays and other parts on and off, and
-reads buttons and sensors. <code>pin</code> is the chip's own GPIO
-number. <code>HIGH</code> is 1 and <code>LOW</code> is 0, and both work
-anywhere a number does.</p>
-<h3 id="examples-62">Examples</h3>
-<p>Blink an LED that lights when GPIO 18 is HIGH, half a second on and
-half a second off:</p>
-<pre class="basic"><code>10 PIN 18, OUTPUT, LOW
-20 PIN 18, HIGH
-30 PAUSE 5
-40 PIN 18, LOW
-50 PAUSE 5
-60 GOTO 20</code></pre>
-<p>Read a button wired between GPIO 17 and ground. It is
-<em>active-low</em>: pressing it makes the pin LOW.</p>
-<pre class="basic"><code>10 PIN 17, INPUT PULLUP
-20 IF PIN(17) = LOW THEN PRINT &quot;PRESSED&quot;
-30 PAUSE 1
-40 GOTO 20</code></pre>
-<h3 id="comments-59">Comments</h3>
-<p><strong>Which pins.</strong> Each board allows only the pins it
-brings out and doesn't use itself; the board's section of the README
-lists them all.</p>
-<table>
-<thead>
-<tr>
-<th>Board</th>
-<th>Pins</th>
-<th>Pulls</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>XIAO ESP32-C6</td>
-<td>0, 1, 2, 16–23, and 15 (the user LED)</td>
-<td>up, down</td>
-</tr>
-<tr>
-<td>ESP32-WROOM-32</td>
-<td>4, 5, 12–19, 21–23, 25–27, 32, 33, and 2 (the user LED)</td>
-<td>up, down</td>
-</tr>
-<tr>
-<td>ESP32-WROOM-32, input only</td>
-<td>34, 35, 36, 39</td>
-<td>none</td>
-</tr>
-<tr>
-<td>RP2350-PiZero</td>
-<td>0–27</td>
-<td>up only</td>
-</tr>
-<tr>
-<td>ESP32-S3-Touch-AMOLED-1.75-B</td>
-<td>16, 17, 18, 43, 44</td>
-<td>up, down</td>
-</tr>
-<tr>
-<td>ESP32-S3-Touch-AMOLED-2.06</td>
-<td>43, 44</td>
-<td>up, down</td>
-</tr>
-<tr>
-<td>Hosyond ESP32-S3</td>
-<td>45, 46</td>
-<td>up, down</td>
-</tr>
-<tr>
-<td>Desktop</td>
-<td>none</td>
-<td>none</td>
-</tr>
-</tbody>
-</table>
-<p>Pins run at 3.3 V. 5 V, or a motor or relay coil wired straight to a
-pin, can destroy the chip.</p>
-<p><strong>Set the pin up first.</strong> <code>PIN 18, HIGH</code> on a
-pin that isn't an output, or <code>PIN(17)</code> on one that isn't an
-input, is an error and leaves the pin alone. To start HIGH use
-<code>PIN 18, OUTPUT, HIGH</code>: the level is set before the output
-turns on, so the pin never dips LOW on the way. You can't read an output
-back with <code>PIN(pin)</code>.</p>
-<p><strong>Levels are exactly 0 or 1.</strong> Anything else is
-<code>?ILLEGAL QUANTITY ERROR</code>. A true comparison is
-<code>-1</code>, so write <code>PIN 18, ABS(A &gt; B)</code>, not
-<code>PIN 18, A &gt; B</code>.</p>
-<p><strong>How long a setup lasts.</strong> Pins keep their setup and
-level when a program ends and through the next <a href="#run">RUN</a>.
-<a href="#new">NEW</a> and <a href="#load">LOAD</a> forget them and turn
-the ones you had set up into plain inputs, and a restart forgets them
-too. Nothing is saved with the program.</p>
-<p><strong>Your own <code>HIGH</code> or <code>LOW</code>.</strong> A
-program that assigns a variable named <code>HIGH</code> or
-<code>LOW</code> uses its own value instead of the constant until the
-next <a href="#run">RUN</a>, <a href="#clear">CLEAR</a> or <a
-href="#new">NEW</a>. <code>PIN</code> can't be used as a variable or
-array name.</p>
-<p><strong>Errors</strong>, all of which <a href="#on-error-goto">ON
-ERROR GOTO</a> can catch:</p>
-<table>
-<thead>
-<tr>
-<th>Error</th>
-<th style="text-align: right;"><a href="#err">ERR</a></th>
-<th>Cause</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>?PIN 4 NOT CONFIGURED FOR OUTPUT ERROR</code></td>
-<td style="text-align: right;">110</td>
-<td>a write to a pin that isn't an output</td>
-</tr>
-<tr>
-<td><code>?PIN 4 NOT CONFIGURED FOR INPUT ERROR</code></td>
-<td style="text-align: right;">110</td>
-<td>a read of a pin that isn't an input</td>
-</tr>
-<tr>
-<td><code>?UNSUPPORTED ERROR</code></td>
-<td style="text-align: right;">109</td>
-<td>the board has no such pin, uses it itself, has no such pull, can't
-use it as an output, or has no GPIO</td>
-</tr>
-<tr>
-<td><code>?ILLEGAL QUANTITY ERROR</code></td>
-<td style="text-align: right;">5</td>
-<td>a level other than 0 or 1, or a pin number that isn't a whole number
-from 0 to 63</td>
-</tr>
-<tr>
-<td><code>?HARDWARE ERROR</code></td>
-<td style="text-align: right;">111</td>
-<td>the chip refused the change</td>
-</tr>
-</tbody>
-</table>
 <h2 id="play">PLAY</h2>
 <p><strong>Statement</strong> — <code>PLAY string-expression</code></p>
 <p>Plays a short melody: a whitespace-separated string of natural note
-names <code>C D E F G A B</code>. <code>O</code> and a digit from 0 to 9
-select the octave, and <code>L</code> and a number from 1 to 64 the note
-length. Uppercase and lowercase work the same. Uses the same tone
-playback as <a href="#sound">SOUND</a>, so a target with no sound
-hardware stays silent but keeps the same timing.</p>
-<h3 id="examples-63">Examples</h3>
+names <code>C D E F G A B</code>, case-insensitive, each in octave 4 and
+lasting 250ms. Uses the same tone playback as <a
+href="#sound">SOUND</a>, so a target with no sound hardware stays silent
+but keeps the same timing.</p>
+<h3 id="examples-61">Examples</h3>
 <pre class="basic"><code>PLAY &quot;C D E F G&quot;
-PLAY &quot;O3C&quot;
-PLAY &quot;O3C D O5 E&quot;
-PLAY &quot;O3L2C D E&quot;
-PLAY &quot;O3L2C C8 C O4C O5L4C C&quot;</code></pre>
-<p>(five quarter notes in octave 4; the C below middle C; C and D in
-octave 3 and E in octave 5; three half notes in octave 3; then a half
-note, an eighth note and two more half notes, the last in octave 4, and
-two quarter notes in octave 5)</p>
-<h3 id="comments-60">Comments</h3>
-<p><strong>Octaves.</strong> Each <code>PLAY</code> starts in octave 4.
-A selector applies to every note after it in the string, until the next
-one. It can sit directly before a note (<code>O3C</code>) or stand alone
-(<code>O3 C</code>).</p>
-<p>Octaves are numbered as on Casio keyboards: each runs from C up to B,
-middle C is C4, and A4 is 440 Hz. An 88-key piano goes from A0 to C8;
-<code>PLAY</code> accepts all seven notes in every octave from 0 to
-9:</p>
-<table>
-<thead>
-<tr>
-<th>Octave</th>
-<th>C</th>
-<th>D</th>
-<th>E</th>
-<th>F</th>
-<th>G</th>
-<th>A</th>
-<th>B</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>O0</code></td>
-<td>16</td>
-<td>18</td>
-<td>21</td>
-<td>22</td>
-<td>24</td>
-<td>28</td>
-<td>31</td>
-</tr>
-<tr>
-<td><code>O1</code></td>
-<td>33</td>
-<td>37</td>
-<td>41</td>
-<td>44</td>
-<td>49</td>
-<td>55</td>
-<td>62</td>
-</tr>
-<tr>
-<td><code>O2</code></td>
-<td>65</td>
-<td>73</td>
-<td>82</td>
-<td>87</td>
-<td>98</td>
-<td>110</td>
-<td>123</td>
-</tr>
-<tr>
-<td><code>O3</code></td>
-<td>131</td>
-<td>147</td>
-<td>165</td>
-<td>175</td>
-<td>196</td>
-<td>220</td>
-<td>247</td>
-</tr>
-<tr>
-<td><code>O4</code></td>
-<td>262</td>
-<td>294</td>
-<td>330</td>
-<td>349</td>
-<td>392</td>
-<td>440</td>
-<td>494</td>
-</tr>
-<tr>
-<td><code>O5</code></td>
-<td>523</td>
-<td>587</td>
-<td>659</td>
-<td>698</td>
-<td>784</td>
-<td>880</td>
-<td>988</td>
-</tr>
-<tr>
-<td><code>O6</code></td>
-<td>1047</td>
-<td>1175</td>
-<td>1319</td>
-<td>1397</td>
-<td>1568</td>
-<td>1760</td>
-<td>1976</td>
-</tr>
-<tr>
-<td><code>O7</code></td>
-<td>2093</td>
-<td>2349</td>
-<td>2637</td>
-<td>2794</td>
-<td>3136</td>
-<td>3520</td>
-<td>3951</td>
-</tr>
-<tr>
-<td><code>O8</code></td>
-<td>4186</td>
-<td>4699</td>
-<td>5274</td>
-<td>5588</td>
-<td>6272</td>
-<td>7040</td>
-<td>7902</td>
-</tr>
-<tr>
-<td><code>O9</code></td>
-<td>8372</td>
-<td>9397</td>
-<td>10548</td>
-<td>11175</td>
-<td>12544</td>
-<td>14080</td>
-<td>15804</td>
-</tr>
-</tbody>
-</table>
-<p>These are the frequencies played, in whole Hz. The rounding puts some
-notes in octaves 0 and 1 audibly out of tune, by up to about 0.4 of a
-semitone. A small piezo plays the lowest octaves as clicks or not at
-all, and the top of octave 9 is beyond many people's hearing.</p>
-<p><strong>Lengths.</strong> <code>L</code> and a number set the length
-of every note after it in the string, until the next <code>L</code>:
-<code>L1</code> is a whole note, <code>L2</code> a half, <code>L4</code>
-a quarter, <code>L8</code> an eighth, and any other number up to 64
-works too. Each <code>PLAY</code> starts at <code>L4</code>. A number
-straight after a note is the length of that note only, so in
-<code>L2C C8 C</code> the second C is an eighth note and the third a
-half note again.</p>
-<table>
-<thead>
-<tr>
-<th>Length</th>
-<th><code>L1</code></th>
-<th><code>L2</code></th>
-<th><code>L4</code></th>
-<th><code>L8</code></th>
-<th><code>L16</code></th>
-<th><code>L32</code></th>
-<th><code>L64</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Milliseconds</td>
-<td>1000</td>
-<td>500</td>
-<td>250</td>
-<td>125</td>
-<td>63</td>
-<td>31</td>
-<td>16</td>
-</tr>
-</tbody>
-</table>
-<p>The time is 1000 ms divided by the number, to the nearest
-millisecond. <code>O</code> and <code>L</code> can come in either order
-before a note: <code>O3L2C</code> and <code>L2O3C</code> are the
-same.</p>
-<p><strong>Errors.</strong> The whole string is validated before
-anything plays. An unknown token (a sharp or flat, a rest, a dotted
-note, an <code>O</code> without exactly one digit, a length outside 1 to
-64, two notes with no space between them) is <code>?SYNTAX ERROR</code>
-with no partial melody. Sharps/flats, tempo, rests and dotted notes are
-out of scope for this version. On a target with no speaker each note
-waits its length silently, the same way <a href="#sound">SOUND</a> does.
-<a href="#sound"><code>SOUND PIN</code></a> plays the notes on a GPIO
-pin.</p>
+PLAY &quot;c d e&quot;</code></pre>
+<p>(the first plays five ordered quarter-second notes; lowercase works
+the same as uppercase)</p>
+<h3 id="comments-58">Comments</h3>
+<p>The whole string is validated before anything plays — an unknown
+token (a sharp/flat, an octave number, a rest, anything but a bare
+<code>A</code>-<code>G</code> letter) is <code>?SYNTAX ERROR</code> with
+no partial melody, not an error partway through playback. Sharps/flats,
+octaves, tempo, rests, note lengths, and a fuller music-macro grammar
+are out of scope for this version. On a target with no speaker each note
+waits its length silently, the same way <a href="#sound">SOUND</a>
+does.</p>
 <h2 id="pmap">PMAP</h2>
 <p><strong>Function</strong> — <code>PMAP(value, mode)</code></p>
 <p>Converts a coordinate between world and screen coordinates: mode 0 is
@@ -2272,12 +1822,12 @@ href="#view">VIEW</a> gives <code>-1</code>.</p>
 <p><code>POINT(n)</code> reads the current graphics position:
 <code>n</code>=0 or 1 gives x or y in screen coordinates, 2 or 3 in <a
 href="#view">VIEW</a>-relative coordinates.</p>
-<h3 id="examples-64">Examples</h3>
+<h3 id="examples-62">Examples</h3>
 <pre class="basic"><code>10 SCREEN 1
 20 PSET 5,5,12
 30 PRINT POINT(5,5); POINT(0); POINT(1)</code></pre>
 <p>Output: <code>1255</code></p>
-<h3 id="comments-61">Comments</h3>
+<h3 id="comments-59">Comments</h3>
 <p>SCREEN 1 only. A pixel drawn with an <a href="#rgb">RGB()</a> color
 reads back as the palette index it was drawn in, so compare
 <code>POINT</code> with indices, not <code>RGB()</code> values: after
@@ -2293,30 +1843,24 @@ argument is ignored. In SCREEN 1, the graphics text cursor's column.</p>
 <p>Puts the board into deep sleep. With <code>seconds</code>, a timer
 wakes it after that long; without, it sleeps until a button wakes
 it.</p>
-<h3 id="examples-65">Examples</h3>
+<h3 id="examples-63">Examples</h3>
 <pre class="basic"><code>POWER OFF         &#39; sleep until the wake button
 POWER OFF 60      &#39; sleep for 60 seconds</code></pre>
 <p>Wake once an hour:</p>
 <pre class="basic"><code>10 IF WAKE = 1 THEN PRINT &quot;TIMER WAKE&quot;
 20 POWER OFF 3600</code></pre>
-<h3 id="comments-62">Comments</h3>
+<h3 id="comments-60">Comments</h3>
 <p>Waking is a fresh start, like pressing reset: the display, variables
 and the running program are all gone, and the board boots normally,
 running its startup program again. <a href="#wake">WAKE</a> tells that
 program why it woke. Save anything you need to a file first.
 <code>seconds</code> runs from 1 to 31536000 (a year).</p>
 <p>On the Hosyond ESP32-S3 the wake button is <code>BOOT</code>;
-<code>RESET</code> also starts the board, as a normal boot. On the
-ESP32-S3-Touch-AMOLED-2.06 (DARE HOROLOGE #2), <code>POWER OFF</code>
-with no <code>seconds</code> switches the whole board off through its
-power chip: hold <code>PWR</code> for about a second to turn it back on,
-which is a cold start, so <code>WAKE</code> reads 0. With
-<code>seconds</code> it deep-sleeps instead, and the timer or
-<code>BOOT</code> wakes it (<code>WAKE</code> 1 or 2). A USB keyboard,
-the serial terminal and Wi-Fi can't wake an ESP32 from deep sleep, so a
-keypress does nothing until the button is pressed. The desktop build
-sleeps no hardware: it blanks its window, wakes on any key (or the
-timer), and starts over; Ctrl-C there stops the program instead
+<code>RESET</code> also starts the board, as a normal boot. A USB
+keyboard, the serial terminal and Wi-Fi can't wake an ESP32 from deep
+sleep, so a keypress does nothing until the button is pressed. The
+desktop build sleeps no hardware: it blanks its window, wakes on any key
+(or the timer), and starts over; Ctrl-C there stops the program instead
 (<code>BREAK IN n</code>). Boards that can't sleep yet report
 <code>?UNSUPPORTED ERROR</code> (error 109).</p>
 <p>For saving power without restarting, use <a href="#display">DISPLAY
@@ -2350,7 +1894,7 @@ outright, leaving the cursor where the last item ended. A trailing
 <code>,</code> makes its zone advance (or line wrap) first, then
 suppresses the newline, so the next <code>PRINT</code> continues from
 that column. <code>PRINT</code> with no items just prints a newline.</p>
-<h3 id="examples-66">Examples</h3>
+<h3 id="examples-64">Examples</h3>
 <pre class="basic"><code>PRINT &quot;A&quot;,&quot;B&quot;
 PRINT &quot;A&quot;;&quot;B&quot;
 PRINT &quot;A&quot; &quot;B&quot;
@@ -2377,7 +1921,7 @@ cursor at the next print zone, so the three numbers line up 8 columns
 apart and the untrailed <code>PRINT "DONE"</code> that follows the loop
 picks up right where the last comma left off instead of starting a new
 line.</p>
-<h3 id="comments-63">Comments</h3>
+<h3 id="comments-61">Comments</h3>
 <p>Whitespace between two complete items is only a separator —
 <code>PRINT "A" "B"</code> prints <code>AB</code> with nothing inserted
 — but whitespace <em>inside</em> one item is ordinary expression syntax
@@ -2409,11 +1953,11 @@ on the graphics surface to <code>color</code>, or to the current <a
 href="#color">COLOR</a> foreground when omitted, and moves the current
 graphics position there. <a href="#preset">PRESET</a> is the same with
 the background as its default color.</p>
-<h3 id="examples-67">Examples</h3>
+<h3 id="examples-65">Examples</h3>
 <pre class="basic"><code>SCREEN 1
 PSET 10,10,15
 PSET 12,10,RGB(255,128,0)</code></pre>
-<h3 id="comments-64">Comments</h3>
+<h3 id="comments-62">Comments</h3>
 <p>Only valid in <a href="#screen">SCREEN</a> 1 —
 <code>?ILLEGAL IN SCREEN 0 ERROR</code> otherwise. <code>color</code>
 uses the exact same resolution as <a href="#line">LINE</a>: a palette
@@ -2437,11 +1981,11 @@ already on screen:</p>
 </ul>
 <p>The combining works on palette indices, as on a VGA card, so what an
 <code>XOR</code> looks like depends on the palette.</p>
-<h3 id="examples-68">Examples</h3>
+<h3 id="examples-66">Examples</h3>
 <pre class="basic"><code>100 FOR X=0 TO 300 STEP 4
 110 PUT (X,50),S: PAUSE 1: PUT (X,50),S
 120 NEXT</code></pre>
-<h3 id="comments-65">Comments</h3>
+<h3 id="comments-63">Comments</h3>
 <p>Pixels outside the screen or <a href="#view">VIEW</a> are clipped.
 SCREEN 1 only.</p>
 <h2 id="randomize">RANDOMIZE</h2>
@@ -2449,10 +1993,10 @@ SCREEN 1 only.</p>
 <p>Reseeds the random-number generator from the board's uptime, so the
 <a href="#rnd">RND</a> sequence that follows differs from the last
 run's.</p>
-<h3 id="examples-69">Examples</h3>
+<h3 id="examples-67">Examples</h3>
 <pre class="basic"><code>RANDOMIZE
 PRINT INT(RND*6)+1</code></pre>
-<h3 id="comments-66">Comments</h3>
+<h3 id="comments-64">Comments</h3>
 <p><code>RANDOMIZE</code> takes no argument.
 <code>RANDOMIZE TIMER</code> and any other trailing input are
 <code>?SYNTAX ERROR</code>; the seed is always the uptime, and there's
@@ -2464,28 +2008,6 @@ across resets.</p>
 <p><strong>Statement</strong> — <code>READ var[, var...]</code></p>
 <p>Takes the next item from <a href="#data">DATA</a> for each variable
 or array element.</p>
-<h2 id="reboot">REBOOT</h2>
-<p><strong>Statement</strong> — <code>REBOOT</code></p>
-<p>Resets the board at once, as its reset button would.</p>
-<h3 id="examples-70">Examples</h3>
-<pre class="basic"><code>SAVE &quot;AUTOEXEC.BAS&quot;
-REBOOT</code></pre>
-<h3 id="comments-67">Comments</h3>
-<p>The running program stops, and everything not saved is lost: the
-program in memory, variables, and anything written to a file that is
-still open. Use <a href="#close">CLOSE</a> or <a href="#reset">RESET</a>
-first to keep that output. Saved files and settings stay. The board then
-starts normally and runs <code>AUTOEXEC.BAS</code>, with <a
-href="#wake">WAKE</a> reading 0.</p>
-<p>A reboot counts toward safe mode like any other start, so an
-<code>AUTOEXEC.BAS</code> that reboots right away is skipped on the
-third start. One that runs longer than the board's safe-mode window
-before rebooting repeats until you stop it.</p>
-<p><code>REBOOT</code> takes no argument; anything after it is
-<code>?SYNTAX ERROR</code>. It isn't <a href="#reset">RESET</a>, which
-only closes files, or <a href="#power-off">POWER OFF</a>, which sleeps
-until something wakes the board. The desktop build has no board to reset
-and reports <code>?UNSUPPORTED ERROR</code> (error 109).</p>
 <h2 id="rem">REM</h2>
 <p><strong>Statement</strong> — <code>REM text</code> or
 <code>'text</code></p>
@@ -2493,7 +2015,7 @@ and reports <code>?UNSUPPORTED ERROR</code> (error 109).</p>
 <code>REM</code> or <code>'</code> is evaluated — including any
 <code>:</code>, so a statement placed after a comment on the same line
 never runs.</p>
-<h3 id="examples-71">Examples</h3>
+<h3 id="examples-68">Examples</h3>
 <pre class="basic"><code>10 REM this line does nothing
 20 PRINT &quot;A&quot;
 30 &#39;so does this one
@@ -2501,7 +2023,7 @@ never runs.</p>
 50 PRINT &quot;C&quot; : REM everything from REM to the end of line 50 is a comment
 RUN</code></pre>
 <p>Output: <code>A</code>, <code>B</code>, <code>C</code></p>
-<h3 id="comments-68">Comments</h3>
+<h3 id="comments-65">Comments</h3>
 <p>Because a comment consumes the whole physical line,
 <code>REM</code>/<code>'</code> must come last on a line that also does
 work — <code>PRINT X : REM note</code> is fine,
@@ -2547,7 +2069,7 @@ range report <code>?ILLEGAL QUANTITY ERROR</code>: a <code>new</code> or
 above 2147483647, or a result that would not stay above the last
 unchanged line. A failed <code>RENUM</code> changes no line numbers and
 no line text.</p>
-<h3 id="examples-72">Examples</h3>
+<h3 id="examples-69">Examples</h3>
 <pre class="basic"><code>5 X=1
 7 GOTO 5
 30 PRINT X
@@ -2566,7 +2088,7 @@ of 20:</p>
 lines 10 and 400 alone, and changes <code>500</code> to
 <code>1000</code>, <code>600</code> to <code>1020</code>, and the
 <code>GOTO</code> destination to match.</p>
-<h3 id="comments-69">Comments</h3>
+<h3 id="comments-66">Comments</h3>
 <p>Only a suffix of the program can be renumbered: there's no way to
 renumber a middle range or to stop at a final old line. Computed
 destinations such as <code>GOTO X*10</code> are not rewritten, since
@@ -2574,8 +2096,7 @@ their target isn't known until <code>RUN</code>.</p>
 <h2 id="reset">RESET</h2>
 <p><strong>Statement</strong> — <code>RESET</code></p>
 <p>Closes every open file, writing the output files. See <a
-href="#open">OPEN</a>. To restart the board, use <a
-href="#reboot">REBOOT</a>.</p>
+href="#open">OPEN</a>.</p>
 <h2 id="restore">RESTORE</h2>
 <p><strong>Statement</strong> — <code>RESTORE [line]</code></p>
 <p>Makes the next <a href="#read">READ</a> start over with the first <a
@@ -2590,14 +2111,14 @@ statement that failed again — after the handler has fixed whatever was
 wrong. <code>RESUME NEXT</code> skips it and continues with the
 statement after it. <code>RESUME line</code> continues at
 <code>line</code>.</p>
-<h3 id="examples-73">Examples</h3>
+<h3 id="examples-70">Examples</h3>
 <pre class="basic"><code>10 ON ERROR GOTO 100
 20 D=0
 30 PRINT 10/D
 40 END
 100 D=2: RESUME</code></pre>
 <p>Output: <code>5</code></p>
-<h3 id="comments-70">Comments</h3>
+<h3 id="comments-67">Comments</h3>
 <p><code>RESUME NEXT</code> is statement-precise like <a
 href="#return">RETURN</a>: after an error in
 <code>A=1/0: PRINT "B"</code> it runs the <code>PRINT</code>. An <a
@@ -2614,7 +2135,7 @@ href="#renum">RENUM</a> updates the line in
 <p><strong>Statement</strong> — <code>RETURN</code></p>
 <p>Ends the current subroutine and resumes execution at the statement
 right after the <a href="#gosub">GOSUB</a> that called it.</p>
-<h3 id="examples-74">Examples</h3>
+<h3 id="examples-71">Examples</h3>
 <pre class="basic"><code>10 GOSUB 100
 20 PRINT &quot;DONE&quot;
 30 END
@@ -2625,7 +2146,7 @@ right after the <a href="#gosub">GOSUB</a> that called it.</p>
 RUN</code></pre>
 <p>Output: <code>1</code>, <code>2</code>, <code>3</code>,
 <code>DONE</code></p>
-<h3 id="comments-71">Comments</h3>
+<h3 id="comments-68">Comments</h3>
 <p>Only legal inside a running program — typed directly it's
 <code>?ILLEGAL DIRECT ERROR</code>. A <code>RETURN</code> with no
 matching <a href="#gosub">GOSUB</a> still pending is
@@ -2644,9 +2165,9 @@ href="#line">LINE</a>, <a href="#pset">PSET</a>, <a
 href="#circle">CIRCLE</a>, <a href="#paint">PAINT</a>, <a
 href="#fill">FILL</a>, <a href="#view">VIEW</a>) and as <a
 href="#palette">PALETTE</a>'s new color.</p>
-<h3 id="examples-75">Examples</h3>
+<h3 id="examples-72">Examples</h3>
 <pre class="basic"><code>LINE (0,0)-(10,10),RGB(40,200,80)</code></pre>
-<h3 id="comments-72">Comments</h3>
+<h3 id="comments-69">Comments</h3>
 <p>The screen holds palette indices, so a drawing color given as
 <code>RGB()</code> lands on the palette entry nearest it (the lowest
 index on a tie); the VGA palette has exact entries for the pure colors,
@@ -2663,12 +2184,12 @@ needs to know about. See <a href="#color-palette">Colors</a>.</p>
 <p><strong>Function</strong> — <code>RIGHT$(s$, n)</code></p>
 <p>Returns the last <code>n</code> bytes of string expression
 <code>s$</code>. <code>n</code> is converted to an integer.</p>
-<h3 id="examples-76">Examples</h3>
+<h3 id="examples-73">Examples</h3>
 <pre class="basic"><code>PRINT RIGHT$(&quot;PROGRAM&quot;, 3)
 PRINT RIGHT$(&quot;HI&quot;, 0)
 PRINT RIGHT$(&quot;HI&quot;, 99)</code></pre>
 <p>Output: <code>RAM</code>, `` (empty), <code>HI</code></p>
-<h3 id="comments-73">Comments</h3>
+<h3 id="comments-70">Comments</h3>
 <p><code>n</code> of <code>0</code> returns <code>""</code>; an
 <code>n</code> larger than the string returns the whole string. A
 negative <code>n</code> is <code>?ILLEGAL QUANTITY ERROR</code>. The
@@ -2680,10 +2201,10 @@ href="#mid">MID$</a>.</p>
 <code>RND</code></p>
 <p>A pseudorandom number <code>0 &lt;= RND &lt; 1</code>. Each
 evaluation returns a new value.</p>
-<h3 id="examples-77">Examples</h3>
+<h3 id="examples-74">Examples</h3>
 <pre class="basic"><code>PRINT RND
 PRINT INT(RND*6)+1</code></pre>
-<h3 id="comments-74">Comments</h3>
+<h3 id="comments-71">Comments</h3>
 <p>Not a function call — like <a href="#tick">TICK</a>, it takes no
 <code>()</code>, so <code>RND(1)</code>, <code>RND(0)</code>, and
 <code>RND()</code> are <code>?SYNTAX ERROR</code>. Use
@@ -2697,14 +2218,14 @@ called.</p>
 following any <a href="#goto">GOTO</a>/<a href="#ifthen">IF</a> jumps,
 until <a href="#end">END</a>, the last line, a runtime error, or
 <code>Ctrl-C</code> (BREAK).</p>
-<h3 id="examples-78">Examples</h3>
+<h3 id="examples-75">Examples</h3>
 <pre class="basic"><code>10 PRINT &quot;HELLO&quot;
 20 GOTO 10</code></pre>
 <pre><code>RUN</code></pre>
 <p>(prints <code>HELLO</code> forever until <code>Ctrl-C</code> stops it
 — a deliberately minimal example of why <code>END</code> or a bounded
 <code>FOR</code> loop matters)</p>
-<h3 id="comments-75">Comments</h3>
+<h3 id="comments-72">Comments</h3>
 <p><code>RUN</code> starts clean: like <a href="#clear">CLEAR</a>, it
 forgets every variable, array, and <a href="#def-fn">DEF FN</a>, closes
 open files, and restarts <a href="#data">DATA</a>. (The <a
@@ -2729,7 +2250,7 @@ by the line number that was about to run, e.g.
 <code>FILE</code>, as plain ASCII source: one line per stored line, in
 line-number order, each as its number, a space, and its statement text,
 ending in a line feed.</p>
-<h3 id="examples-79">Examples</h3>
+<h3 id="examples-76">Examples</h3>
 <pre class="basic"><code>10 PRINT &quot;HELLO&quot;
 20 END
 SAVE &quot;HELLO&quot;</code></pre>
@@ -2737,7 +2258,7 @@ SAVE &quot;HELLO&quot;</code></pre>
 <p>The file <code>HELLO</code> then contains:</p>
 <pre><code>10 PRINT &quot;HELLO&quot;
 20 END</code></pre>
-<h3 id="comments-76">Comments</h3>
+<h3 id="comments-73">Comments</h3>
 <p>Saving to a name that already exists replaces that file completely.
 The new copy is written under a temporary name first and moved into
 place only once it is complete, so a failed save leaves the previous
@@ -2767,11 +2288,11 @@ href="#load">LOAD</a>, <a href="#files">FILES</a>.</p>
 <p>Selects the active screen: <code>0</code> for the text console (the
 startup default), <code>1</code> for the graphics surface. Only one is
 visible at a time.</p>
-<h3 id="examples-80">Examples</h3>
+<h3 id="examples-77">Examples</h3>
 <pre class="basic"><code>SCREEN 1
 LINE (0,0)-(10,10),2
 SCREEN 0</code></pre>
-<h3 id="comments-77">Comments</h3>
+<h3 id="comments-74">Comments</h3>
 <p>Any value other than <code>0</code> or <code>1</code> is
 <code>?ILLEGAL QUANTITY ERROR</code>. Switching screens preserves
 neither screen's contents. Every <code>SCREEN 1</code> also resets the
@@ -2790,143 +2311,48 @@ is zero, <code>1</code> if it is positive.</p>
 <h2 id="sin">SIN</h2>
 <p><strong>Function</strong> — <code>SIN(x)</code></p>
 <p>Sine of <code>x</code>, where <code>x</code> is in radians.</p>
-<h3 id="examples-81">Examples</h3>
+<h3 id="examples-78">Examples</h3>
 <pre class="basic"><code>PRINT SIN(0)</code></pre>
 <p>Output: <code>0</code></p>
-<h3 id="comments-78">Comments</h3>
+<h3 id="comments-75">Comments</h3>
 <p>Radians, not degrees. See <a href="#cos">COS</a>.</p>
 <h2 id="sleep">SLEEP</h2>
 <p><strong>Statement</strong> — <code>SLEEP n</code></p>
-<p>Blocks for <code>n</code> seconds, or until a key is pressed,
-whichever comes first.</p>
-<h3 id="examples-82">Examples</h3>
+<p>Blocks for <code>n</code> whole seconds.</p>
+<h3 id="examples-79">Examples</h3>
 <pre class="basic"><code>SLEEP 1</code></pre>
-<h3 id="comments-79">Comments</h3>
+<h3 id="comments-76">Comments</h3>
 <p>Reads more directly than <a href="#pause">PAUSE</a> for whole-second
-delays; in a running program a key press ends <code>SLEEP</code> early
-(the key stays waiting for <a href="#inkey-1">INKEY$</a>), so a program
-can sleep for a long stretch and still react to a button at once.
-<code>PAUSE</code> always waits out its time. <code>n</code> is a full
-expression so fractional seconds also work. In a running program,
+delays; both share the same underlying delay, and <code>n</code> is a
+full expression so fractional seconds also work. In a running program,
 <code>Ctrl-C</code> (or <code>POST /api/stop</code> from the <a
 href="API.md">HTTP API</a>) ends either wait at once with
 <code>BREAK IN n</code>; <a href="#cont">CONT</a> carries on after
 it.</p>
 <h2 id="sound">SOUND</h2>
-<p><strong>Statement</strong></p>
-<table>
-<thead>
-<tr>
-<th>Syntax</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>SOUND frequency,duration</code></td>
-<td>Plays a tone.</td>
-</tr>
-<tr>
-<td><code>SOUND PIN pin</code></td>
-<td>Sends <code>SOUND</code>, <a href="#play">PLAY</a> and <a
-href="#beep">BEEP</a> to a GPIO pin.</td>
-</tr>
-<tr>
-<td><code>SOUND PIN DEFAULT</code></td>
-<td>Sends them back to the board's default audio route.</td>
-</tr>
-</tbody>
-</table>
-<p><code>SOUND frequency,duration</code> plays an exact tone at
-<code>frequency</code> Hz for <code>duration</code> milliseconds,
-blocking until it finishes — sequential <code>SOUND</code> statements
-form predictable timing. <code>frequency</code> must be 20-20000 and
-<code>duration</code> 0-60000; a value outside that range is
+<p><strong>Statement</strong> —
+<code>SOUND frequency,duration</code></p>
+<p>Plays an exact tone at <code>frequency</code> Hz for
+<code>duration</code> milliseconds, blocking until it finishes —
+sequential <code>SOUND</code> statements form predictable timing.
+<code>frequency</code> must be 20-20000 and <code>duration</code>
+0-60000; a value outside that range is
 <code>?ILLEGAL QUANTITY ERROR</code>, and a missing argument or trailing
 input is <code>?SYNTAX ERROR</code>.</p>
-<h3 id="examples-83">Examples</h3>
+<h3 id="examples-80">Examples</h3>
 <pre class="basic"><code>SOUND 440,100
 SOUND 660,100
 SOUND 880,100</code></pre>
 <p>(three ascending 100ms tones, one after another)</p>
-<p>Play through a passive piezo. Wire one leg to GPIO 18 through a
-resistor of about 220 ohms and the other to GND:</p>
-<pre class="basic"><code>10 SOUND PIN 18
-20 BEEP
-30 PLAY &quot;C D E&quot;
-40 SOUND 880,100
-50 SOUND PIN DEFAULT</code></pre>
-<h3 id="comments-80">Comments</h3>
+<h3 id="comments-77">Comments</h3>
 <p>A duration of 0 is valid and produces no audible output — useful for
 muting a <code>SOUND</code> call without removing it. Both arguments are
-full numeric expressions, truncated to whole Hz/ms. No board has a
-speaker BASIC32 can use yet, so on the default route <code>SOUND</code>
-is silent but still blocks for the full duration, and program timing is
-the same on every target. The browser page plays no sound.</p>
-<p><strong>Choosing a pin.</strong> <code>pin</code> is a GPIO number
-and a full numeric expression, worked out once, when
-<code>SOUND PIN</code> runs. The pin becomes an output at LOW straight
-away. <code>SOUND PIN</code> accepts every pin that <a
-href="#pin">PIN</a> can use as an output:</p>
-<table>
-<thead>
-<tr>
-<th>Board</th>
-<th>Pins</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>XIAO ESP32-C6</td>
-<td>0, 1, 2, 16–23, and 15 (the user LED)</td>
-</tr>
-<tr>
-<td>ESP32-WROOM-32</td>
-<td>4, 5, 12–19, 21–23, 25–27, 32, 33, and 2 (the user LED)</td>
-</tr>
-<tr>
-<td>RP2350-PiZero</td>
-<td>0–27</td>
-</tr>
-<tr>
-<td>ESP32-S3-Touch-AMOLED-1.75-B</td>
-<td>16, 17, 18, 43, 44</td>
-</tr>
-<tr>
-<td>ESP32-S3-Touch-AMOLED-2.06</td>
-<td>43, 44</td>
-</tr>
-<tr>
-<td>Hosyond ESP32-S3</td>
-<td>45, 46</td>
-</tr>
-<tr>
-<td>Desktop</td>
-<td>none</td>
-</tr>
-</tbody>
-</table>
-<p>Any other pin is <code>?UNSUPPORTED ERROR</code>, and the other <a
-href="#pin">PIN</a> errors apply too. After an error the route stays as
-it was.</p>
-<p><strong>What the pin does.</strong> Each tone is a square wave, HIGH
-half the time, made by the chip's PWM hardware. After the tone the PWM
-is released and the pin is an output at LOW, whatever <code>PIN</code>
-had made it. A tone of duration 0 doesn't touch the pin. Between tones
-<code>PIN</code> can use it as usual.</p>
-<p><strong>How long the route lasts.</strong> Until the next
-<code>SOUND PIN</code>, <a href="#run">RUN</a>, <a href="#new">NEW</a>
-or <a href="#load">LOAD</a>; each <code>RUN</code> starts on the default
-route. <code>SOUND PIN DEFAULT</code> leaves the old pin an output at
-LOW.</p>
-<p><strong>What to connect.</strong> Use a <em>passive</em> piezo; an
-active buzzer makes its own fixed tone. A loudspeaker or magnetic buzzer
-draws more current than a pin can give and needs a transistor or
-amplifier.</p>
-<p><code>SOUND PIN(4)*100+200,50</code> is still a tone: with a comma
-after it, <code>PIN(4)</code> <a href="#pin">reads the pin</a>.</p>
-<p>See <a href="#play">PLAY</a> for short melodies built from natural
-note names.</p>
+full numeric expressions, truncated to whole Hz/ms. On targets with no
+sound hardware (ESP32-S3, ESP32-C6, RP2350), <code>SOUND</code> is
+silent but still blocks for the full duration, so program timing is the
+same on every target. The browser page plays no sound. See <a
+href="#play">PLAY</a> for short melodies built from natural note
+names.</p>
 <h2 id="space">SPACE$</h2>
 <p><strong>Function</strong> — <code>SPACE$(n)</code></p>
 <p>A string of <code>n</code> spaces (0–255).</p>
@@ -2937,16 +2363,16 @@ href="#print">PRINT</a> list</p>
 <code>SPC</code> at the end of the list leaves the cursor on the line.
 Only valid as a <code>PRINT</code>/<code>PRINT #</code>/
 <code>GPRINT</code> item.</p>
-<h3 id="examples-84">Examples</h3>
+<h3 id="examples-81">Examples</h3>
 <pre class="basic"><code>PRINT &quot;A&quot;; SPC(3); &quot;B&quot;</code></pre>
 <p>Output: <code>A   B</code></p>
 <h2 id="sqr">SQR</h2>
 <p><strong>Function</strong> — <code>SQR(x)</code></p>
 <p>Square root of <code>x</code>.</p>
-<h3 id="examples-85">Examples</h3>
+<h3 id="examples-82">Examples</h3>
 <pre class="basic"><code>PRINT SQR(16)</code></pre>
 <p>Output: <code>4</code></p>
-<h3 id="comments-81">Comments</h3>
+<h3 id="comments-78">Comments</h3>
 <p>A negative argument is <code>?ILLEGAL QUANTITY ERROR</code>, not
 <code>NaN</code> or a complex result.</p>
 <h2 id="stop">STOP</h2>
@@ -2954,7 +2380,7 @@ Only valid as a <code>PRINT</code>/<code>PRINT #</code>/
 <p>Stops the program and prints <code>BREAK IN</code> and the line
 number, like <code>Ctrl-C</code>. <a href="#cont">CONT</a> carries on
 from the next statement.</p>
-<h3 id="comments-82">Comments</h3>
+<h3 id="comments-79">Comments</h3>
 <p>Unlike <a href="#end">END</a>, a <code>STOP</code>ped program keeps
 its open files open and can be resumed. Handy for debugging: stop,
 <code>PRINT</code> a few variables, then <code>CONT</code>.</p>
@@ -2963,12 +2389,12 @@ its open files open and can be resumed. Handy for debugging: stop,
 <p>Returns the string form of number <code>n</code>, formatted the same
 way <a href="#print">PRINT</a> formats a number: C's <code>%.6g</code>,
 with no leading space in front of a non-negative value.</p>
-<h3 id="examples-86">Examples</h3>
+<h3 id="examples-83">Examples</h3>
 <pre class="basic"><code>PRINT &quot;[&quot; ; STR$(42) ; &quot;]&quot;
 PRINT &quot;[&quot; ; STR$(-3.5) ; &quot;]&quot;
 PRINT LEN(STR$(1/3))</code></pre>
 <p>Output: <code>[42]</code>, <code>[-3.5]</code>, <code>8</code></p>
-<h3 id="comments-83">Comments</h3>
+<h3 id="comments-80">Comments</h3>
 <p><code>STR$(n)</code> is a string-typed value for use in a string
 context. It is the rough inverse of <a href="#val">VAL</a>:
 <code>VAL(STR$(n))</code> recovers <code>n</code> within
@@ -2981,7 +2407,7 @@ own <code>PRINT</code>.</p>
 <p>A string of <code>n</code> copies (0–255) of one character: the
 character with ASCII code <code>code</code>, or the first character of
 <code>text$</code>.</p>
-<h3 id="examples-87">Examples</h3>
+<h3 id="examples-84">Examples</h3>
 <pre class="basic"><code>PRINT STRING$(5, &quot;*&quot;); STRING$(3, 61)</code></pre>
 <p>Output: <code>*****===</code></p>
 <h2 id="swap">SWAP</h2>
@@ -2989,7 +2415,7 @@ character with ASCII code <code>code</code>, or the first character of
 <p>Exchanges the values of two variables or array elements of the same
 type (both numeric or both string); otherwise
 <code>?TYPE MISMATCH ERROR</code>.</p>
-<h3 id="examples-88">Examples</h3>
+<h3 id="examples-85">Examples</h3>
 <pre class="basic"><code>10 A=1: B=2: SWAP A,B: PRINT A; B</code></pre>
 <p>Output: <code>21</code></p>
 <h2 id="tab">TAB</h2>
@@ -3000,7 +2426,7 @@ already past column <code>n</code>, it starts a new line first. Like a
 trailing <code>;</code>, <code>TAB</code> at the end of the list leaves
 the cursor on the line. Only valid as a <code>PRINT</code>/
 <code>PRINT #</code>/<code>GPRINT</code> item.</p>
-<h3 id="examples-89">Examples</h3>
+<h3 id="examples-86">Examples</h3>
 <pre class="basic"><code>PRINT &quot;NAME&quot;; TAB(10); &quot;SCORE&quot;</code></pre>
 <p>Output: <code>NAME     SCORE</code></p>
 <h2 id="tan">TAN</h2>
@@ -3029,13 +2455,13 @@ top-left corner; with <code>VIEW SCREEN</code> they stay screen
 coordinates and drawing is only clipped. <code>fill</code> paints the
 rectangle; <code>border</code> draws a frame just outside it.
 <code>VIEW</code> alone returns to the whole screen.</p>
-<h3 id="examples-90">Examples</h3>
+<h3 id="examples-87">Examples</h3>
 <pre class="basic"><code>10 SCREEN 1
 20 VIEW (100,40)-(220,140),1,15
 30 FOR K=0 TO 200 STEP 8: LINE (0,K)-(200,K-100),14: NEXT
 40 VIEW</code></pre>
 <p>Diagonal lines fill the blue box and stop at its edges.</p>
-<h3 id="comments-84">Comments</h3>
+<h3 id="comments-81">Comments</h3>
 <p>Corners are screen coordinates and must be on the screen, else
 <code>?ILLEGAL QUANTITY ERROR</code>. Every drawing statement (<a
 href="#line">LINE</a>, <a href="#pset">PSET</a>, <a
@@ -3053,14 +2479,14 @@ position to <code>(0,0)</code>.</p>
 <code>WEND</code> as long as <code>condition</code> is true (nonzero),
 testing it before every pass — so a false condition at the start skips
 the loop entirely.</p>
-<h3 id="examples-91">Examples</h3>
+<h3 id="examples-88">Examples</h3>
 <pre class="basic"><code>10 I=1
 20 WHILE I&lt;=3
 30 PRINT I;
 40 I=I+1
 50 WEND</code></pre>
 <p>Output: <code>123</code></p>
-<h3 id="comments-85">Comments</h3>
+<h3 id="comments-82">Comments</h3>
 <p>Loops can nest, 16 deep. <code>WEND</code> with no open
 <code>WHILE</code> is <code>?WEND WITHOUT WHILE ERROR</code>; a
 <code>WHILE</code> whose condition is false with no matching
@@ -3080,22 +2506,19 @@ its hostname, such as <code>basic32-a1b2.local</code>, and its access
 point, such as <code>BASIC32-A1B2</code>. It never prints the
 password.</li>
 <li><code>WIFI OFF</code> turns the radio off, not just disconnects, and
-stops the HTTP API and mDNS, which saves battery. Wi-Fi is also off at
-every normal boot, so a board never sits on the network unless asked:
-<code>WIFI ON</code> or a safe-mode boot (three quick resets) starts it.
-Off lasts only until the next boot, so a program can't leave a board
-unreachable for good.</li>
+stops the HTTP API and mDNS, which saves battery. It lasts only until
+the next boot: every boot, normal or safe mode, starts Wi-Fi again, so a
+program can't leave a board unreachable for good.</li>
 <li><code>WIFI ON</code> starts Wi-Fi in the background with the saved
 network, falling back to the access point, and returns at once.
 <code>WIFI</code> shows <code>CONNECTING</code> until it is up.</li>
 <li><code>WIFI "ssid","password"</code> saves a network to join,
 replacing any saved before, prints <code>WI-FI SAVED, RESTARTING</code>,
-and restarts the board about a second later. Wi-Fi stays off after the
-restart; the next <code>WIFI ON</code> joins the saved network. Use
+and restarts the board about a second later to join it. Use
 <code>""</code> as the password for an open network. A running program
 ends there.</li>
 </ul>
-<h3 id="examples-92">Examples</h3>
+<h3 id="examples-89">Examples</h3>
 <pre class="basic"><code>WIFI</code></pre>
 <p>Output on a board joined to a network:</p>
 <pre><code>MODE STA
@@ -3106,7 +2529,7 @@ AP BASIC32-A1B2</code></pre>
 <pre class="basic"><code>10 WIFI OFF
 20 REM ... a battery-friendly program ...</code></pre>
 <pre class="basic"><code>WIFI &quot;HOMENET&quot;,&quot;secret password&quot;</code></pre>
-<h3 id="comments-86">Comments</h3>
+<h3 id="comments-83">Comments</h3>
 <p><code>ON</code> and <code>OFF</code> are safe to repeat. Both, and
 the plain status, take nothing after them; anything else is
 <code>?SYNTAX ERROR</code>. The SSID must be 1 to 32 characters and the
@@ -3123,9 +2546,9 @@ On the desktop the operating system owns the network: <code>WIFI</code>
 shows the computer's local IP address, <code>WIFI ON</code> and
 <code>WIFI OFF</code> succeed without changing anything, and saving a
 network is <code>?UNSUPPORTED ERROR</code>.</p>
-<p>On the XIAO ESP32-C6 and the ESP32-WROOM-32 board the browser is the
-board's screen, so <code>WIFI OFF</code> there leaves it with no display
-until <code>WIFI ON</code> runs or a safe-mode boot.</p>
+<p>On the XIAO ESP32-C6 the browser is the board's screen, so
+<code>WIFI OFF</code> there leaves it with no display until it is
+reset.</p>
 <h2 id="write">WRITE</h2>
 <p><strong>Statement</strong> —
 <code>WRITE [#n,] item[, item...]</code></p>
@@ -3133,7 +2556,7 @@ until <code>WIFI ON</code> runs or a safe-mode boot.</p>
 and numbers without padding, then ends the line — a form <a
 href="#open">INPUT #</a> reads back exactly. Without <code>#n</code>, it
 goes to the screen.</p>
-<h3 id="examples-93">Examples</h3>
+<h3 id="examples-90">Examples</h3>
 <pre class="basic"><code>WRITE &quot;ANN&quot;, 36, &quot;X&quot;</code></pre>
 <p>Output: <code>"ANN",36,"X"</code></p>
 <h2 id="string-variables">String variables</h2>
@@ -3143,7 +2566,7 @@ bytes instead of a number. It is a distinct variable from the same base
 name without the <code>$</code> (<code>A</code> and <code>A$</code> are
 unrelated), case-insensitive like every name, and defaults to the empty
 string <code>""</code> until assigned.</p>
-<h3 id="examples-94">Examples</h3>
+<h3 id="examples-91">Examples</h3>
 <pre class="basic"><code>10 A$ = &quot;HELLO&quot;
 20 NAME$ = &quot;JOEL&quot;
 30 PRINT A$ ; &quot; &quot; ; NAME$
@@ -3153,7 +2576,7 @@ string <code>""</code> until assigned.</p>
 <pre><code>HELLO JOEL
 4
 HELLO</code></pre>
-<h3 id="comments-87">Comments</h3>
+<h3 id="comments-84">Comments</h3>
 <p><strong>Where a string expression is allowed.</strong> The RHS of a
 <code>$</code> assignment (<code>LET NAME$="JOEL"</code> or just
 <code>NAME$="JOEL"</code>), any <a href="#print">PRINT</a> item, an <a
@@ -3216,7 +2639,7 @@ with no Unicode-aware character counting.</p>
 <code>BATTERY</code></p>
 <p>Estimated remaining battery charge as an integer from 0 through 100,
 or <code>-1</code> when no reading is available.</p>
-<h3 id="examples-95">Examples</h3>
+<h3 id="examples-92">Examples</h3>
 <pre class="basic"><code>PRINT BATTERY
 IF BATTERY &gt;= 0 THEN PRINT BATTERY;&quot;%&quot;</code></pre>
 <p>Polling loop:</p>
@@ -3225,43 +2648,15 @@ IF BATTERY &gt;= 0 THEN PRINT BATTERY;&quot;%&quot;</code></pre>
 30 IF B &gt;= 0 THEN PRINT &quot;BATTERY&quot;;B;&quot;%&quot;
 40 SLEEP 5
 50 GOTO 10</code></pre>
-<h3 id="comments-88">Comments</h3>
+<h3 id="comments-85">Comments</h3>
 <p>Not a function call — like <a href="#tick">TICK</a>, it takes no
 <code>()</code>, so <code>BATTERY()</code> is a syntax error. Always
 test for <code>-1</code> before showing a percentage; <code>0</code> is
-a valid, fully depleted reading. Only the two Waveshare ESP32-S3 watches
-(ESP32-S3-Touch-AMOLED-1.75-B and -2.06) measure their battery, using
-the AXP2101 fuel gauge. It returns <code>-1</code> if no battery is
-attached or the PMIC can't be read. The stock RP2350-PiZero, XIAO
-ESP32-C6 and ESP32-WROOM-32 board have no battery sense wired to the MCU
-and always return <code>-1</code>.</p>
-<h2 id="motion">MOTION</h2>
-<p><strong>Special variable (read-only)</strong> —
-<code>MOTION</code></p>
-<p>Whether the board has moved since the last time <code>MOTION</code>
-was read: <code>1</code> moved, <code>0</code> still, or <code>-1</code>
-when the board has no motion sensor.</p>
-<h3 id="examples-96">Examples</h3>
-<pre class="basic"><code>PRINT MOTION</code></pre>
-<p>Screen off after 10 seconds still, back on when it moves:</p>
-<pre class="basic"><code>10 LM = TICK : SF = 0
-20 SLEEP 0.5
-30 IF MOTION &lt;&gt; 0 THEN LM = TICK : IF SF THEN DISPLAY ON : SF = 0
-40 IF SF = 0 AND TICK - LM &gt;= 10000 THEN DISPLAY OFF : SF = 1
-50 GOTO 20</code></pre>
-<h3 id="comments-89">Comments</h3>
-<p>Not a function call — like <a href="#tick">TICK</a>, it takes no
-<code>()</code>. Each read clears the "moved" flag, so poll it from one
-place in a program. Treat <code>-1</code> as moving, as the example
-does, so a board without a sensor never switches its screen off. Only
-the two Waveshare ESP32-S3 watches have a sensor (the QMI8658
-accelerometer). They sample it twice a second, five times a second while
-the screen is dark, and count motion when the acceleration differs by
-more than 50 mg from the reading at the last motion. That is about a 3
-degree tilt, so a slight roll of the wrist counts, and so does a slow
-turn spread over several readings. A sharp knock on the desk can count
-too. The other boards and the desktop build always return
-<code>-1</code>.</p>
+a valid, fully depleted reading. Only the ESP32-S3 (Waveshare
+ESP32-S3-Touch-AMOLED-1.75-B) measures its battery, using the AXP2101
+fuel gauge. It returns <code>-1</code> if no battery is attached or the
+PMIC can't be read. The stock RP2350-PiZero and XIAO ESP32-C6 have no
+battery sense wired to the MCU and always return <code>-1</code>.</p>
 <h2 id="wake">WAKE</h2>
 <p><strong>Special variable (read-only)</strong> — <code>WAKE</code></p>
 <p>Why the board last started:</p>
@@ -3291,19 +2686,19 @@ too. The other boards and the desktop build always return
 </tr>
 </tbody>
 </table>
-<h3 id="examples-97">Examples</h3>
+<h3 id="examples-93">Examples</h3>
 <pre class="basic"><code>10 IF WAKE = 1 THEN PRINT &quot;TIMER WAKE&quot;
 20 POWER OFF 60</code></pre>
-<h3 id="comments-90">Comments</h3>
+<h3 id="comments-86">Comments</h3>
 <p>Not a function call — like <a href="#tick">TICK</a>, it takes no
 <code>()</code>. Boards that can't sleep always report
 <code>0</code>.</p>
 <h2 id="tick">TICK</h2>
 <p><strong>Special variable (read-only)</strong> — <code>TICK</code></p>
 <p>Milliseconds elapsed since the board booted.</p>
-<h3 id="examples-98">Examples</h3>
+<h3 id="examples-94">Examples</h3>
 <pre class="basic"><code>PRINT TICK</code></pre>
-<h3 id="comments-91">Comments</h3>
+<h3 id="comments-87">Comments</h3>
 <p>Not a function call — every function requires exactly one
 parenthesized argument, and <code>TICK</code> needs none, so it's read
 like a variable with no <code>()</code>. <code>TICK</code> is monotonic
@@ -3318,7 +2713,7 @@ boot.</p>
 <code>TIME$</code></p>
 <p>The current local time of day as an 8-character string,
 <code>HH:MM:SS</code>, in 24-hour form with leading zeroes.</p>
-<h3 id="examples-99">Examples</h3>
+<h3 id="examples-95">Examples</h3>
 <pre class="basic"><code>10 PRINT TIME$
 20 PAUSE 20
 30 PRINT TIME$</code></pre>
@@ -3329,7 +2724,7 @@ boot.</p>
 LET TIME$ = &quot;14:30:00&quot;
 PRINT TIME$</code></pre>
 <p>Output: <code>14:30:00</code></p>
-<h3 id="comments-92">Comments</h3>
+<h3 id="comments-88">Comments</h3>
 <p>Not a function call — like <a href="#tick">TICK</a>, it's read with
 no <code>()</code>, and each evaluation re-reads the clock, so two reads
 a moment apart differ. Successive reads advance in step with the system
@@ -3369,10 +2764,10 @@ behaves. See <a href="#date">DATE$</a>.</p>
 <p>Returns a new string in which every ASCII lowercase letter
 <code>a</code>–<code>z</code> in string expression <code>s$</code> is
 converted to uppercase.</p>
-<h3 id="examples-100">Examples</h3>
+<h3 id="examples-96">Examples</h3>
 <pre class="basic"><code>PRINT UCASE$(&quot;Hello, World 42!&quot;)</code></pre>
 <p>Output: <code>HELLO, WORLD 42!</code></p>
-<h3 id="comments-93">Comments</h3>
+<h3 id="comments-89">Comments</h3>
 <p>Only the ASCII letters <code>a</code>–<code>z</code> change. Digits,
 punctuation, spaces, and every byte outside the ASCII letter ranges pass
 through unchanged, and the result has the same length as <code>s$</code>
@@ -3389,14 +2784,14 @@ href="#lcase">LCASE$</a>.</p>
 and returns it as a number. Leading whitespace is skipped. When
 <code>s$</code> has no numeric prefix, <code>VAL</code> returns
 <code>0</code>.</p>
-<h3 id="examples-101">Examples</h3>
+<h3 id="examples-97">Examples</h3>
 <pre class="basic"><code>PRINT VAL(&quot;42&quot;)
 PRINT VAL(&quot;  3.5 kg&quot;)
 PRINT VAL(&quot;kg&quot;)
 PRINT VAL(&quot;-7e2&quot;)</code></pre>
 <p>Output: <code>42</code>, <code>3.5</code>, <code>0</code>,
 <code>-700</code></p>
-<h3 id="comments-94">Comments</h3>
+<h3 id="comments-90">Comments</h3>
 <p>Accepts the same numeric forms the interpreter itself parses,
 including a leading sign and exponent. Parsing stops at the first
 character that can't extend the number, so trailing text is ignored
@@ -3419,14 +2814,14 @@ precedence. All values are C <code>double</code>s.</p>
 of <code>a</code> (<code>-17 MOD 5</code> is <code>-2</code>).</p>
 <p>Number constants can also be written in hexadecimal or octal:
 <code>&amp;HFF</code> is 255 and <code>&amp;O17</code> is 15.</p>
-<h4 id="examples-102">Examples</h4>
+<h4 id="examples-98">Examples</h4>
 <pre class="basic"><code>PRINT 2+3*4
 PRINT (2+3)*4
 PRINT -5+2
 PRINT 17 MOD 5</code></pre>
 <p>Output: <code>14</code>, <code>20</code>, <code>-3</code>,
 <code>2</code></p>
-<h4 id="comments-95">Comments</h4>
+<h4 id="comments-91">Comments</h4>
 <p>Dividing by zero is a runtime error
 (<code>?DIVISION BY ZERO ERROR</code>), not infinity or NaN, and so is
 <code>MOD</code> by zero. There is no integer-division operator or
@@ -3948,12 +3343,12 @@ href="#ifthen">IF</a>'s condition. True is <code>-1</code> (every bit
 set), as in classic BASIC, so the results combine correctly with the
 bitwise <a href="#logical-operators">logical operators</a>:
 <code>NOT</code> of a true comparison is false.</p>
-<h4 id="examples-103">Examples</h4>
+<h4 id="examples-99">Examples</h4>
 <pre class="basic"><code>PRINT 3&gt;2
 PRINT 1=2
 PRINT 2&lt;=2</code></pre>
 <p>Output: <code>-1</code>, <code>0</code>, <code>-1</code></p>
-<h4 id="comments-96">Comments</h4>
+<h4 id="comments-92">Comments</h4>
 <p>Below arithmetic and above the <a href="#logical-operators">logical
 operators</a> in precedence. Comparisons group left to right
 (<code>1&lt;2&lt;3</code> is <code>(1&lt;2)&lt;3</code>, not a range
