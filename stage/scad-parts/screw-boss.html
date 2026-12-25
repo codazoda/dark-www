@@ -9,7 +9,7 @@
 <body>
 <main>
 <h1>Screw boss</h1>
-<p class="about">A standoff with a bore for a #4 self-tapping screw, 1/4&quot; or 3/8&quot; long. Glue the flange to the floor. Sizes in mm.</p>
+<p class="about">A standoff with a bore for a #4 self-tapping screw. The 6 mm default suits a 1/4&quot; screw; a 3/8&quot; one needs 8 mm or more. Glue the flange to the floor. Sizes in mm.</p>
 <form></form>
 <div id="out"></div>
 <p class="back"><a href="./">All parts</a></p>
@@ -21,28 +21,28 @@ part({
   fields: [
     ['bore_d', 'Bore (pilot) diameter', 2.5, { step: 0.05, note: '#4 self-tap in PLA/PETG; 2.4–2.6 to tune' }],
     ['post_d', 'Post diameter', 6, { step: 0.5 }],
-    ['post_h', 'Post height', 10, { step: 0.5, note: 'A 3/8" screw through a 1.6 mm board bites about 7.9 mm' }],
+    ['standoff', 'Standoff height', 6, { step: 0.5, note: 'Floor to bottom of the board. A 1/4" screw through a 1.6 mm board bites about 4.8 mm' }],
     ['flange_d', 'Flange diameter', 10, { step: 0.5 }],
     ['flange_t', 'Flange thickness', 1],
     ['fillet_h', 'Fillet height', 1.5],
-    ['bore_through', 'Bore goes through', true, { note: 'Off leaves a 1 mm floor' }],
+    ['bore_through', 'Bore goes through', true, { note: 'Choose No to leave a 1 mm floor' }],
     ['count_x', 'Batch columns', 4, { step: 1, int: true }],
     ['count_y', 'Batch rows', 2, { step: 1, int: true, note: '1 × 1 gives a single boss' }],
   ],
   check(v, bad) {
     if (v.bore_d + 1 >= v.post_d) bad('post_d', 'Must be more than 1 mm wider than the bore.');
     if (v.flange_d < v.post_d + 1) bad('flange_d', 'Must be at least 1 mm wider than the post.');
-    if (v.flange_t + v.fillet_h > v.post_h) bad('post_h', 'Must be at least the flange thickness plus the fillet height.');
-    if (v.post_h <= 1.5) bad('post_h', 'Must be more than 1.5 mm.');
+    if (v.flange_t + v.fillet_h > v.standoff) bad('standoff', 'Must be at least the flange thickness plus the fillet height.');
+    if (v.standoff <= 1.5) bad('standoff', 'Must be more than 1.5 mm.');
   },
   files: (v, header) => [{
     label: 'Screw boss',
-    name: `screw-boss-${v.post_d}x${v.post_h}.scad`,
+    name: `screw-boss-${v.post_d}x${v.standoff}.scad`,
     scad: header('Screw boss: standoff bored for a #4 self-tapping screw',
-      ['count_x', 'count_y', 'bore_d', 'bore_through', 'post_d', 'post_h', 'flange_d', 'flange_t', 'fillet_h']) +
+      ['count_x', 'count_y', 'bore_d', 'bore_through', 'post_d', 'standoff', 'flange_d', 'flange_t', 'fillet_h']) +
 `batch = ${v.count_x * v.count_y > 1}; count_x = ${v.count_x}; count_y = ${v.count_y};
 bore_d = ${v.bore_d}; bore_through = ${v.bore_through};
-post_d = ${v.post_d}; post_h = ${v.post_h};
+post_d = ${v.post_d}; standoff = ${v.standoff};
 flange_d = ${v.flange_d}; flange_t = ${v.flange_t}; fillet_h = ${v.fillet_h};
 bore_floor = 1;  // closed bottom, when bore_through is false
 chamfer = 0.5;   // lead-in at the top of the bore
@@ -53,11 +53,11 @@ module boss() {
         union() {
             cylinder(d = flange_d, h = flange_t);
             translate([0, 0, flange_t]) cylinder(d1 = flange_d - 1, d2 = post_d, h = fillet_h);
-            cylinder(d = post_d, h = post_h);
+            cylinder(d = post_d, h = standoff);
         }
-        translate([0, 0, bore_through ? -1 : bore_floor]) cylinder(d = bore_d, h = post_h + 2);
+        translate([0, 0, bore_through ? -1 : bore_floor]) cylinder(d = bore_d, h = standoff + 2);
         // Runs past the top so the cut is clean
-        translate([0, 0, post_h - chamfer])
+        translate([0, 0, standoff - chamfer])
             cylinder(d1 = bore_d, d2 = bore_d + 4*chamfer, h = 2*chamfer);
     }
 }

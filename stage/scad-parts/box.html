@@ -49,7 +49,7 @@ part({
     ['floor_t', 'Floor thickness', 2],
     ['corner_r', 'Corner radius', 3, { step: 0.5, zero: true, note: 'Outside' }],
     'Screws',
-    ['bosses', 'Corner bosses', true, { note: 'Off gives a plain box and a lid with no holes' }],
+    ['bosses', 'Corner bosses', true, { note: 'Choose No for a plain box and a lid with no holes' }],
     ['boss_d', 'Boss diameter', 6, { step: 0.5, when: withBosses }],
     ['boss_inset', 'Boss inset', 3, { step: 0.5, when: withBosses, note: 'Inner wall to boss center' }],
     ['pilot_d', 'Pilot hole diameter', 2.5, { step: 0.05, when: withBosses, note: '#4 self-tap in PLA/PETG; 2.4–2.6 to tune' }],

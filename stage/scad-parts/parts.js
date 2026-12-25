@@ -21,7 +21,7 @@ function part({ id, fields, check, notes, files }) {
     const [name, label, def, opt = {}] = f;
     let input;
     if (typeof def === 'boolean') {
-      input = el('input', { type: 'checkbox' });
+      input = el('select', {}, ...['Yes', 'No'].map(c => el('option', { value: c, textContent: c })));
     } else if (typeof def === 'string') {
       input = el('select', {}, ...opt.choices.map(c => el('option', { value: c, textContent: c })));
     } else {
@@ -38,8 +38,8 @@ function part({ id, fields, check, notes, files }) {
     rows.push({ name, label, def, opt, input, error, row });
   }
 
-  const set = (r, v) => { if (typeof r.def === 'boolean') r.input.checked = v; else r.input.value = v; };
-  const raw = r => typeof r.def === 'boolean' ? r.input.checked : r.input.value;
+  const set = (r, v) => { if (typeof r.def === 'boolean') r.input.value = v ? 'Yes' : 'No'; else r.input.value = v; };
+  const raw = r => typeof r.def === 'boolean' ? r.input.value === 'Yes' : r.input.value;
 
   const reset = el('button', { type: 'button', textContent: 'Reset to defaults' });
   const notesBox = el('div', { className: 'notes' });
@@ -65,6 +65,25 @@ function part({ id, fields, check, notes, files }) {
     const width = Math.max(...names.map(n => n.length));
     return `// ${title}\n// Sizes are in mm.\n//\n` + names.map(n =>
       `//   ${n.padEnd(width)}  ${rows.find(r => r.name === n).label}\n`).join('') + '\n';
+  }
+
+  function copyButton(pre) {
+    const button = el('button', { type: 'button', textContent: 'Copy' });
+    button.setAttribute('aria-live', 'polite');
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        button.textContent = 'Copied';
+      } catch (e) {
+        // No clipboard access: select the source so it can be copied by hand.
+        getSelection().selectAllChildren(pre);
+        button.textContent = 'Selected';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    });
+    return button;
   }
 
   function update() {
@@ -97,8 +116,10 @@ function part({ id, fields, check, notes, files }) {
     const made = valid ? files(v, header) : [];
     made.forEach((f, i) => {
       if (!views[i]) {
-        views[i] = { link: el('a', { className: 'download' }), pre: el('pre', { tabIndex: 0 }) };
-        out.append(el('h2', { textContent: f.label }), views[i].link, views[i].pre);
+        const pre = el('pre', { tabIndex: 0 });
+        views[i] = { link: el('a', { className: 'download' }), pre };
+        out.append(el('h2', { textContent: f.label }), views[i].link,
+          el('div', { className: 'source' }, el('div', { className: 'bar' }, 'Preview', copyButton(pre)), pre));
       }
       const { link, pre } = views[i];
       URL.revokeObjectURL(link.href);
